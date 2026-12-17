@@ -8,9 +8,14 @@
 <meta name="theme-color" content="#F5E6D6">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ura-ura">
-<meta property="og:title" content="One sentence, two versions, and only one figure can be right">
+<meta property="og:title" content="One sentence, two versions, and two different figures">
 <meta property="og:description" content="Drag the line: the Indonesian sentence on the left, the Balinese sentence on the right. The figure changes in place.">
-<meta property="og:image" content="og.png">
+<meta property="og:url" content="https://ura-ura.pages.dev/">
+<meta property="og:image" content="https://ura-ura.pages.dev/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ura-ura: a source-tracing demo for BASAibu Wiki proposals">
 <link rel="icon" type="image/svg+xml" href="mark.svg">
 <meta name="twitter:card" content="summary_large_image">
 <script>document.documentElement.className+=' js';</script>
@@ -234,6 +239,44 @@
     .archive-stats>div:nth-child(3){border-left:0;padding-left:0}
     .archive-stats>div:nth-child(n+3){border-top:1px solid var(--line)}
   }
+  .wrap{padding-bottom:32px}
+  @media(max-width:900px){.wrap{padding-inline:24px}}
+  html.js .grip{width:44px;transform:translateX(-50%);background:transparent;box-shadow:none}
+  html.js .grip::before{content:"";position:absolute;inset-block:0;left:50%;width:1px;background:var(--vermilion);transform:translateX(-.5px);box-shadow:-2px 0 2px -1px rgba(34,42,39,.16)}
+  .attr a{display:inline-flex;align-items:center;min-height:44px;border:0;text-decoration:underline;text-decoration-color:var(--line-strong);text-underline-offset:3px}
+  .attr a:hover{text-decoration-color:var(--vermilion)}
+  .fig-id{color:var(--green)}.fig-ban{color:var(--vermilion)}
+  .evidence{margin:32px 0 0;padding:16px 18px;border-left:3px solid var(--vermilion);background:var(--paper-card);max-width:38rem}
+  .evidence-label{margin:0 0 12px;font-size:.96rem;font-weight:700}
+  .evidence-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0}
+  .evidence-grid div{display:flex;flex-direction:column-reverse;gap:4px;justify-content:start}
+  .evidence-grid div + div{border-left:1px solid var(--line);padding-left:12px}
+  .evidence-grid dt{font-size:.82rem;color:var(--ink-soft);line-height:1.35}
+  .evidence-grid dd{margin:0;font-family:var(--mono);font-size:1.4rem;font-weight:700;line-height:1.1;color:var(--green);font-variant-numeric:tabular-nums}
+  .evidence-grid div + div dd{color:var(--vermilion)}
+  .evidence-note{margin:12px 0 0;font-size:.86rem;color:var(--ink-soft);line-height:1.5}
+  .method{border-block:1px solid var(--line-strong);padding:48px 0 56px}
+  .method h2{font-family:var(--sans);font-weight:700;font-size:clamp(1.3rem,2.5vw,1.68rem);margin:0 0 8px;letter-spacing:-.025em}
+  .method-note{max-width:57ch;margin:0;color:var(--ink-soft);font-size:.95rem;line-height:1.5}
+  .method-tag{font-family:var(--mono);font-size:.84rem;letter-spacing:.06em;color:var(--green);margin:0 0 8px;text-transform:uppercase}
+  .method-steps,.method-results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;padding:0;margin:0;gap:12px}
+  .method-steps{margin-top:24px}
+  .method-steps li{position:relative;padding:14px;background:var(--paper-card);border-top:2px solid var(--green)}
+  .method-steps .step-num{color:var(--green);font-family:var(--mono);font-size:.8rem;display:block;margin-bottom:8px}
+  .method h3{font-size:.96rem;margin:0 0 5px;line-height:1.3}
+  .method li p{margin:0;font-size:.86rem;line-height:1.45;color:var(--ink-soft)}
+  .method-outcomes{margin:24px 0 10px}
+  .method-results li{display:flex;gap:10px;align-items:flex-start;border-top:1px solid var(--line-strong);padding-top:12px}
+  .method-results svg{flex:0 0 auto;color:var(--green)}
+  .method-results li:nth-child(2) svg{color:var(--vermilion)}
+  .method-results li:nth-child(3) svg{color:var(--ink-soft)}
+  @media(max-width:900px){.method .grid>div:empty{display:none}}
+  @media(max-width:640px){
+    .method{padding:32px 0 40px}
+    .method-steps,.method-results{grid-template-columns:minmax(0,1fr);gap:8px}
+    .method-steps li{padding:12px 12px 12px 42px;border-top:0;border-left:2px solid var(--green)}
+    .method-steps .step-num{position:absolute;top:12px;left:12px}
+  }
 </style>
 </head>
 <body>
@@ -260,7 +303,14 @@
             <div class="figrule"></div>
             <div class="figbox"><b class="fig fig-id">15.43%</b><b class="fig fig-ban">4.3</b></div>
           </div>
-          <p class="oneline">One sentence, two versions, and only one figure can be right.</p>
+          <div class="evidence">
+            <p class="evidence-label">The figures do not match</p>
+            <dl class="evidence-grid">
+              <div><dt>Indonesian version</dt><dd>15.43%</dd></div>
+              <div><dt>Balinese version</dt><dd>4.3</dd></div>
+            </dl>
+            <p class="evidence-note">The Balinese text does not give a percent sign here. This demo does not decide which figure is correct.</p>
+          </div>
         </div>
       </div>
     </div>
@@ -340,7 +390,30 @@
           <div><dt>Languages</dt><dd>3</dd></div>
           <div><dt>Policy brief topics</dt><dd>5</dd></div>
         </dl>
-        <p class="archive-note">BASAibu Wiki’s archive is the intended scope; this demo uses one proposal.</p>
+        <p class="archive-note">The figures describe the BASAibu Wiki Bali archive. This demo uses one proposal.</p>
+      </div>
+    </div>
+  </aside>
+  <aside class="method" aria-labelledby="method-h">
+    <div class="grid">
+      <div></div>
+      <div>
+        <div class="method-head">
+          <p class="method-tag">Proposed method</p>
+          <h2 id="method-h">From proposals to comparable claims</h2>
+          <p class="method-note">The demo shows how a claim can point back to a source sentence. It does not compare the archive.</p>
+        </div>
+        <ol class="method-steps">
+          <li><span class="step-num" aria-hidden="true">01</span><h3>Read the proposals</h3><p>Keep the Balinese, Indonesian and English text in its original language.</p></li>
+          <li><span class="step-num" aria-hidden="true">02</span><h3>Split into claims</h3><p>Link each claim to the sentence it came from.</p></li>
+          <li><span class="step-num" aria-hidden="true">03</span><h3>Compare claims</h3><p>Group related claims. Keep conflicting figures separate for review.</p></li>
+        </ol>
+        <p class="method-tag method-outcomes">What a comparison would show</p>
+        <ul class="method-results">
+          <li><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18M3 16h18M10 5l3 3-3 3m4 2-3 3 3 3"/></svg><div><h3>Agreement</h3><p>Claims that make the same point.</p></div></li>
+          <li><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h6c4 0 4-6 8-6h4M9 12c4 0 4 6 8 6h4"/></svg><div><h3>Differences</h3><p>Conflicting claims and minority positions.</p></div></li>
+          <li><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path stroke-dasharray="2 3" d="M5 5h14v14H5z"/><path d="M10 12h4"/></svg><div><h3>Gaps</h3><p>Topics in the review list with no matching proposal.</p></div></li>
+        </ul>
       </div>
     </div>
   </aside>
