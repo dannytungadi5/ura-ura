@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ura-ura | one sentence, two versions</title>
+<meta name="description" content="One sentence from a published proposal in Indonesian and in Balinese, laid on top of each other behind a line you can drag. One figure changes: 15.43% or 4.3.">
+<meta name="theme-color" content="#F5E6D6">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ura-ura">
+<meta property="og:title" content="One sentence, two versions, and only one figure can be right">
+<meta property="og:description" content="Drag the line: the Indonesian sentence on the left, the Balinese sentence on the right. The figure changes in place.">
+<meta property="og:image" content="og.png">
+<link rel="icon" type="image/svg+xml" href="mark.svg">
+<meta name="twitter:card" content="summary_large_image">
+<script>document.documentElement.className+=' js';</script>
+<style>
+  :root{
+    --paper:#F5E6D6;--paper-card:#FAF0E5;--paper-deep:#EDDBC7;
+    --ink:#222A27;--ink-soft:#414743;--ink-mute:#535850;--label:#414743;
+    --line:#D6BDA8;--line-strong:#B69B86;
+    --vermilion:#A64D37;--vermilion-wash:#EFCCBC;
+    --green:#285A55;--amber:#7a5209;--purple:#4f3a7a;--red:#9c2b17;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Charter,"Bitstream Charter",Georgia,serif;
+    --sans:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+    --ease:cubic-bezier(.2,.6,.25,1);
+    --gutter:96px;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{font-size:17px;-webkit-text-size-adjust:100%;background:var(--paper)}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
+    font-size:1rem;line-height:1.6;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 28px 0}
+  @media (max-width:900px){.wrap{padding:0 20px}}
+
+  /* ---------- the page grid: 96px gutter, then the measure ---------- */
+  .grid{display:grid;grid-template-columns:var(--gutter) minmax(0,1fr);column-gap:24px;align-items:start}
+  @media (max-width:900px){.grid{grid-template-columns:minmax(0,1fr);row-gap:8px}}
+  .rail{font-family:var(--sans);font-size:.82rem;line-height:1.5;letter-spacing:.12em;white-space:nowrap;
+    text-transform:lowercase;color:var(--label);padding-top:6px}
+  .rail .num{display:block;font-family:var(--serif);font-size:1rem;letter-spacing:0;color:var(--ink);margin-bottom:6px}
+  @media (max-width:900px){.rail{display:flex;gap:10px;align-items:baseline;padding:0}
+    .rail .num{margin:0}}
+
+  /* ---------- the letterhead ---------- */
+  .top{display:flex;align-items:baseline;justify-content:space-between;gap:16px;
+    padding:24px 0 16px}
+  .wordmark{display:inline-flex;align-items:center;gap:12px;font-family:var(--sans);font-size:clamp(1.62rem,3vw,2rem);line-height:1.15;font-weight:700;letter-spacing:-.045em}
+  .wordmark img{display:block;flex:none}
+
+  /* ---------- screens: a plate in a printed report ---------- */
+  .screen{border-bottom:1px solid var(--line-strong);padding:96px 0 96px;position:relative}
+  .screen:first-of-type{border-top:1px solid var(--line-strong)}
+  .folio{position:absolute;top:16px;right:0;font-family:var(--sans);font-size:.82rem;
+    letter-spacing:.12em;color:var(--label);font-variant-numeric:tabular-nums}
+  @media (max-width:900px){
+    .screen{padding:56px 0 56px}
+    .folio{top:10px}
+  }
+
+  /* ---------- screen one: the wipe ---------- */
+  .labels{display:flex;justify-content:space-between;gap:20px;font-size:.82rem;line-height:1.3;
+    letter-spacing:.12em;text-transform:uppercase;color:var(--label);
+    padding:0 0 12px;border-bottom:1px solid var(--line);margin:0 0 24px}
+  html:not(.js) .labels{display:none}
+  .stage{position:relative}
+  .layers{position:relative}
+  .layer{position:relative}
+  .layer .tag{display:none}
+  html:not(.js) .layer .tag{display:block;font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--label);margin:0 0 8px}
+  html:not(.js) .layer + .layer{margin-top:32px;padding-top:24px;border-top:1px solid var(--line)}
+  html.js .layer{background:var(--paper)}
+  html.js .layer.id{position:relative;z-index:1}
+  html.js .layer.ban{position:absolute;inset:0;z-index:2}
+  .v{font-family:var(--serif);font-size:clamp(1.35rem,2vw,1.75rem);line-height:1.6;margin:0;width:100%;color:var(--ink)}
+  .pre{display:block;text-align:left}
+
+  .grip{display:none}
+  html.js .layer.id{clip-path:polygon(0 0, calc(var(--x) - 8px ) 0, calc(var(--x) - 8px - 0.19px ) 4.17%, calc(var(--x) - 8px + 0.24px ) 8.33%, calc(var(--x) - 8px + 1.70px ) 12.50%, calc(var(--x) - 8px - 0.14px ) 16.67%, calc(var(--x) - 8px + 0.03px ) 20.83%, calc(var(--x) - 8px + 0.35px ) 25.00%, calc(var(--x) - 8px - 1.26px ) 29.17%, calc(var(--x) - 8px + 0.05px ) 33.33%, calc(var(--x) - 8px + 0.52px ) 37.50%, calc(var(--x) - 8px + 1.17px ) 41.67%, calc(var(--x) - 8px - 1.62px ) 45.83%, calc(var(--x) - 8px - 0.79px ) 50.00%, calc(var(--x) - 8px - 1.64px ) 54.17%, calc(var(--x) - 8px + 1.24px ) 58.33%, calc(var(--x) - 8px + 0.77px ) 62.50%, calc(var(--x) - 8px - 1.83px ) 66.67%, calc(var(--x) - 8px + 1.93px ) 70.83%, calc(var(--x) - 8px + 1.86px ) 75.00%, calc(var(--x) - 8px + 0.62px ) 79.17%, calc(var(--x) - 8px + 0.46px ) 83.33%, calc(var(--x) - 8px - 1.37px ) 87.50%, calc(var(--x) - 8px - 1.94px ) 91.67%, calc(var(--x) - 8px + 0.11px ) 95.83%, calc(var(--x) - 8px ) 100%, 0 100%)}
+  html.js .layer.ban{clip-path:polygon(calc(var(--x) + 8px ) 0, 100% 0, 100% 100%, calc(var(--x) + 8px ) 100%, calc(var(--x) + 8px + 0.11px ) 95.83%, calc(var(--x) + 8px - 1.94px ) 91.67%, calc(var(--x) + 8px - 1.37px ) 87.50%, calc(var(--x) + 8px + 0.46px ) 83.33%, calc(var(--x) + 8px + 0.62px ) 79.17%, calc(var(--x) + 8px + 1.86px ) 75.00%, calc(var(--x) + 8px + 1.93px ) 70.83%, calc(var(--x) + 8px - 1.83px ) 66.67%, calc(var(--x) + 8px + 0.77px ) 62.50%, calc(var(--x) + 8px + 1.24px ) 58.33%, calc(var(--x) + 8px - 1.64px ) 54.17%, calc(var(--x) + 8px - 0.79px ) 50.00%, calc(var(--x) + 8px - 1.62px ) 45.83%, calc(var(--x) + 8px + 1.17px ) 41.67%, calc(var(--x) + 8px + 0.52px ) 37.50%, calc(var(--x) + 8px + 0.05px ) 33.33%, calc(var(--x) + 8px - 1.26px ) 29.17%, calc(var(--x) + 8px + 0.35px ) 25.00%, calc(var(--x) + 8px + 0.03px ) 20.83%, calc(var(--x) + 8px - 0.14px ) 16.67%, calc(var(--x) + 8px + 1.70px ) 12.50%, calc(var(--x) + 8px + 0.24px ) 8.33%, calc(var(--x) + 8px - 0.19px ) 4.17%)}
+  html.js .grip{display:block;position:absolute;top:0;bottom:0;left:var(--x,50%);width:1px;
+    background:var(--vermilion);transform:translateX(-.5px);touch-action:none;cursor:ew-resize;
+    box-shadow:-2px 0 2px -1px rgba(34,42,39,.16)}
+  .knob{position:absolute;bottom:0;left:50%;width:30px;height:20px;transform:translate(-50%,55%);
+    display:flex;align-items:center;justify-content:center;
+    background:var(--paper-card);border:1px solid var(--line-strong);color:var(--ink)}
+  .knob svg{width:6px;height:10px;display:block}
+  .grip:focus-visible{outline:none}
+  .grip:focus-visible .knob{outline:2px solid var(--ink);outline-offset:3px}
+
+  /* the figure sits outside the wipe: label, hairline, number */
+  .figswap{position:relative;margin:40px 0 0;padding:0;text-align:center}
+  .figlabel{display:block;margin:0 0 16px;font-family:var(--sans);font-size:.82rem;line-height:1.4;
+    letter-spacing:.12em;text-transform:uppercase;color:var(--label)}
+  .figrule{height:1px;background:var(--ink);margin:0 0 16px}
+  .figbox{position:relative;height:clamp(3.4rem,7.4vw,5.6rem)}
+  .fig{position:absolute;left:0;right:0;top:0;display:block;font-family:var(--serif);font-weight:400;
+    font-size:clamp(3rem,7.4vw,5.6rem);line-height:1;letter-spacing:-.02em;
+    font-variant-numeric:tabular-nums;color:var(--ink);
+    transition:opacity 150ms var(--ease),transform 150ms var(--ease)}
+  .fig-ban{opacity:0;transform:translateY(4px);visibility:hidden}
+  .figswap.is-ban .fig-id{opacity:0;transform:translateY(4px);visibility:hidden}
+  .figswap.is-ban .fig-ban{opacity:1;transform:none;visibility:visible}
+  html:not(.js) .figbox{height:auto}
+  html:not(.js) .figbox .fig{position:static;visibility:visible;opacity:1;transform:none;margin:0 0 8px}
+
+  .oneline{font-family:var(--serif);font-size:1.06rem;line-height:1.5;color:var(--ink-soft);
+    margin:32px 0 0;max-width:44ch}
+
+  /* ---------- screen two: the claims sheet ---------- */
+  h2{font-family:var(--serif);font-size:2rem;line-height:1.2;font-weight:400;letter-spacing:-.01em;
+    margin:0 0 24px;color:var(--ink)}
+  @media (max-width:900px){h2{font-size:1.7rem}}
+  .sheet{border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+  .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;
+    list-style:none;margin:0;padding:0}
+  .tiles li{border-top:1px solid var(--line);border-left:1px solid var(--line)}
+  .tiles li:nth-child(3n+1){border-left:0}
+  .tiles li:nth-child(-n+3){border-top:0}
+  @media (max-width:560px){
+    .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .tiles li:nth-child(3n+1){border-left:1px solid var(--line)}
+    .tiles li:nth-child(2n+1){border-left:0}
+    .tiles li:nth-child(-n+2){border-top:0}
+    .tiles li:nth-child(3){border-top:1px solid var(--line)}
+  }
+  .tiles a{display:flex;flex-direction:column;justify-content:space-between;gap:8px;
+    min-height:128px;padding:16px 16px 18px;text-decoration:none;color:inherit;
+    border-left:2px solid transparent;
+    transition:background-color 200ms var(--ease),border-color 200ms var(--ease)}
+  .tiles a:hover{background:rgba(34,42,39,.05)}
+  .tiles a:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+  .ttop{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .cstat{font-family:var(--sans);font-size:.82rem;line-height:1.2;letter-spacing:.12em;
+    text-transform:lowercase;color:var(--label)}
+  .tnum{font-family:var(--serif);font-size:2.2rem;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+  .tphrase{font-size:1rem;line-height:1.35;color:var(--ink-soft)}
+  .ic{width:1em;height:1em;flex:0 0 auto;display:inline-block;vertical-align:-.12em}
+  .tiles .ic{width:14px;height:14px;color:var(--ink-mute)}
+  .d-quote{background:rgba(40,90,85,.05)}
+  .d-none{background:rgba(122,82,9,.05)}
+  .d-held{background:rgba(79,58,122,.05)}
+  .d-empty{background:rgba(156,43,23,.05)}
+  .d-quote:hover{background:rgba(40,90,85,.10)}
+  .d-none:hover{background:rgba(122,82,9,.10)}
+  .d-held:hover{background:rgba(79,58,122,.10)}
+  .d-empty:hover{background:rgba(156,43,23,.10)}
+
+  body:has(#c1:target) a[href="#c1"]{border-left-color:var(--vermilion)}
+  body:has(#c2:target) a[href="#c2"]{border-left-color:var(--vermilion)}
+  body:has(#c3:target) a[href="#c3"]{border-left-color:var(--vermilion)}
+  body:has(#c4:target) a[href="#c4"]{border-left-color:var(--vermilion)}
+  body:has(#c5:target) a[href="#c5"]{border-left-color:var(--vermilion)}
+  body:has(#c6:target) a[href="#c6"]{border-left-color:var(--vermilion)}
+  body:has(#c7:target) a[href="#c7"]{border-left-color:var(--vermilion)}
+  body:has(#c8:target) a[href="#c8"]{border-left-color:var(--vermilion)}
+  body:has(#c9:target) a[href="#c9"]{border-left-color:var(--vermilion)}
+  .key{display:flex;flex-wrap:wrap;gap:8px 24px;margin:24px 0 0;padding:0;list-style:none;
+    font-family:var(--sans);font-size:.82rem;letter-spacing:.12em;text-transform:lowercase;color:var(--label)}
+  .key li{display:flex;align-items:center;gap:8px}
+  .key .ic{width:14px;height:14px}
+  .k-quote{color:var(--green)}.k-none{color:var(--amber)}.k-held{color:var(--purple)}.k-empty{color:var(--red)}
+
+  .detail{display:none}
+  .detail:target{display:block}
+  .pick{margin:32px 0 0;font-size:1rem;color:var(--ink-mute)}
+  body:has(.detail:target) .pick{display:none}
+  .card{border-top:1px solid var(--ink);padding:24px 0 0;scroll-margin-top:24px}
+  .chip{display:inline-flex;align-items:center;gap:.45em;font-family:var(--sans);font-size:.82rem;
+    font-weight:600;letter-spacing:.12em;text-transform:lowercase;padding:.3em .55em;
+    border:1px solid currentColor}
+  .chip .ic{width:13px;height:13px}
+  .b-quote{color:var(--green)}.b-none{color:var(--amber)}.b-held{color:var(--purple)}.b-empty{color:var(--red)}
+  .dsrc{font-family:var(--serif);font-size:1.15rem;line-height:1.6;margin:16px 0 0;max-width:62ch}
+  .dsum{font-size:1.06rem;line-height:1.55;color:var(--ink-soft);margin:12px 0 0;max-width:52ch}
+
+  /* ---------- screen three: the register ---------- */
+  table.ledger{width:100%;border-collapse:collapse;font-size:1rem;table-layout:fixed;
+    border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+  table.ledger th{font-family:var(--sans);font-size:.82rem;font-weight:600;letter-spacing:.12em;
+    text-transform:lowercase;text-align:left;color:var(--label);padding:12px 16px 12px 0;
+    border-bottom:1px solid var(--ink)}
+  table.ledger td{padding:16px 16px 16px 0;border-bottom:1px solid var(--line);vertical-align:top}
+  table.ledger tr:last-child td{border-bottom:0}
+  table.ledger th:last-child,table.ledger td:last-child{text-align:right;padding-right:0;white-space:nowrap}
+  table.ledger td:last-child{font-family:var(--mono);font-size:.95rem;font-variant-numeric:tabular-nums}
+  table.ledger col.c1{width:32%}table.ledger col.c2{width:13%}
+  table.ledger col.c3{width:39%}table.ledger col.c4{width:16%}
+  table.ledger td:first-child{font-family:var(--serif);font-size:1.06rem}
+  .st{display:inline-flex;align-items:center;gap:.5em}
+  .st .ic{width:13px;height:13px}
+  .s-quote{color:var(--green)}.s-none{color:var(--amber)}.s-held{color:var(--purple)}.s-empty{color:var(--red)}
+  @media (max-width:640px){
+    table.ledger,table.ledger tbody,table.ledger tr,table.ledger td{display:block;width:auto}
+    table.ledger thead{display:none}
+    table.ledger tr{border-bottom:1px solid var(--line);padding:16px 0}
+    table.ledger tr:last-child{border-bottom:0}
+    table.ledger td{border:0;padding:2px 0;text-align:left!important;white-space:normal}
+    table.ledger td::before{content:attr(data-label);display:block;font-family:var(--sans);
+      font-size:.82rem;letter-spacing:.12em;text-transform:lowercase;color:var(--label);margin-bottom:2px}
+    table.ledger td:last-child{white-space:normal}
+  }
+  .firm{font-family:var(--serif);font-size:1.3rem;line-height:1.5;margin:40px 0 0;max-width:46ch}
+  footer{margin:40px 0 0;padding:16px 0 0;border-top:1px solid var(--line-strong)}
+  .small{margin:0;font-size:.95rem;color:var(--ink-mute)}
+  .fline{margin:0 0 8px;font-size:1rem;line-height:1.5;color:var(--ink-mute)}
+  .attr{margin:24px 0 0;font-size:1rem;line-height:1.5;color:var(--ink-mute)}
+  .attr a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line-strong)}
+  .attr a:hover{border-bottom-color:var(--vermilion)}
+
+  a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+  /* sections rise once when they enter the viewport */
+  html.js .screen .grid{opacity:0;transform:translateY(8px);
+    transition:opacity 260ms var(--ease),transform 260ms var(--ease)}
+  html.js .screen.in .grid{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    html.js .screen .grid{opacity:1;transform:none}
+  }
+
+  .archive{padding:48px 0 56px}
+  .archive h2{font-family:var(--sans);font-size:1.18rem;font-weight:700;margin:0 0 20px}
+  .archive-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;border-block:1px solid var(--line-strong)}
+  .archive-stats>div{display:flex;flex-direction:column-reverse;justify-content:start;gap:.25rem;padding:14px 10px 14px 14px;border-left:1px solid var(--line)}
+  .archive-stats>div:first-child{border-left:0;padding-left:0}
+  .archive-stats dt{font-size:.86rem;color:var(--ink-soft);line-height:1.3}
+  .archive-stats dd{margin:0;font-size:1.42rem;line-height:1.2;font-weight:600;font-variant-numeric:tabular-nums}
+  .archive-note{font-size:.95rem;color:var(--ink-mute);margin:16px 0 0}
+  @media(max-width:900px){.archive .grid>div:empty{display:none}}
+  @media(max-width:540px){
+    .archive-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .archive-stats>div:nth-child(3){border-left:0;padding-left:0}
+    .archive-stats>div:nth-child(n+3){border-top:1px solid var(--line)}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><span class="wordmark"><img src="mark.svg" width="63" height="30" alt="">Ura-ura</span></header>
+
+  <main>
+  <section class="s1 screen" aria-label="One sentence, two versions">
+    <span class="folio">01 / 03</span>
+    <div class="grid">
+      <div class="rail"><span class="num">01</span>sentence</div>
+      <div>
+        <div class="herowrap">
+          <div class="stage" id="stage">
+            <div class="layers" id="layers">
+            <div class="layer id" lang="id"><span class="tag">Indonesian version</span><p class="v"><span class="pre">…program Tabungan dan Edukasi Rokok (TEKO) berhasil meningkatkan pengetahuan peserta sebesar 23,12% serta memperbaiki sikap mereka terhadap perilaku merokok sebesar </span></p></div>
+            <div class="layer ban" lang="ban"><span class="tag">Balinese version</span><p class="v"><span class="pre">…nanging program Pendidikan lan Tabungan Rokok TEKO prasida nincapang kaweruhan pamilet antuk 23,12 lan nincapang sikapnyane majeng ring ngroko antuk </span></p></div>
+              <div class="grip" id="grip" role="slider" tabindex="0" aria-label="Slide the line: Indonesian version on the left, Balinese version on the right" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50 percent"><span class="knob"><svg viewBox="0 0 7 12" aria-hidden="true" focusable="false"><path d="M6 1 1.5 6 6 11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><svg viewBox="0 0 7 12" aria-hidden="true" focusable="false"><path d="M1 1 5.5 6 1 11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></span></div>
+            </div>
+          </div>
+          <p class="attr">Proposal published on <a href="https://basaibubali.org/WikithonResponse:A_Smoke-Free_Future_Starts_Today:_Strengthening_Education_and_Tobacco_Control_in_Indonesia" target="_blank" rel="noopener noreferrer">BASAibu Wiki</a>, copied verbatim; the author’s name has been removed.</p>
+          <div class="figswap" id="figswap" aria-live="polite">
+            <span class="figlabel" id="figlabel">Indonesian version</span>
+            <div class="figrule"></div>
+            <div class="figbox"><b class="fig fig-id">15.43%</b><b class="fig fig-ban">4.3</b></div>
+          </div>
+          <p class="oneline">One sentence, two versions, and only one figure can be right.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s2 screen" id="claims" aria-labelledby="claims-h">
+    <span class="folio">02 / 03</span>
+    <div class="grid">
+      <div class="rail"><span class="num">02</span>claims</div>
+      <div>
+        <h2 id="claims-h">The nine claims</h2>
+        <div class="sheet">
+          <ol class="tiles">
+            <li class="d-quote"><a href="#c1" aria-label="Claim 1, Quote present, 70 million smokers"><span class="ttop"><span class="cstat">Quote present</span><svg class="ic" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M5.1 3.1H2.4v2.5h1.5c0 .9-.5 1.6-1.4 2.1l.5 1c1.7-.7 2.6-1.9 2.6-3.6V3.1Z" fill="currentColor"/><path d="M10.1 3.1H7.4v2.5h1.5c0 .9-.5 1.6-1.4 2.1l.5 1c1.7-.7 2.6-1.9 2.6-3.6V3.1Z" fill="currentColor"/></svg></span><span class="tnum">1</span><span class="tphrase">70 million smokers</span></a></li>
+      <li class="d-held"><a href="#c2" aria-label="Claim 2, Held, 7.4 percent"><span class="ttop"><span class="cstat">Held</span><svg class="ic" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><rect x="3.5" y="2.8" width="1.8" height="6.4" rx=".5" fill="currentColor"/><rect x="6.7" y="2.8" width="1.8" height="6.4" rx=".5" fill="currentColor"/></svg></span><span class="tnum">2</span><span class="tphrase">7.4 percent</span></a></li>
+      <li class="d-none"><a href="#c3" aria-label="Claim 3, No source, adolescents at risk"><span class="ttop"><span class="cstat">No source</span><svg class="ic" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><circle cx="6" cy="6" r="3.9" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="1.7 1.7"/></svg></span><span class="tnum">3</span><span class="tphrase">adolescents at risk</span></a></li>
+      <li class="d-none"><a href="#c4" aria-label="Claim 4, No source, economic burden"><span class="ttop"><span class="cstat">No source</span><svg class="ic" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><circle cx="6" cy="6" r="3.9" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="1.7 1.7"/></svg></span><span class="tnum">4</span><span class="tphrase">economic burden</span></a></li>
+      <li class="d-quote"><a href="#c5" aria-label="Claim 5, Quote present, PP 28/2024"><span class="ttop"><span class="cstat">Quote present</span><svg class="ic" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M5.1 3.1H2.4v2.5h1.5c0 .9-.5 1.6-1.4 2.1l.5 1c1.7-.7 2.6-1.9 2.6-3.6V3.1Z" fill="currentColor"/><path d="M10.1 3.1H7.4v2.5h1.5c0 .9-.5 1.6-1.4 2.1l.5 1c1.7-.7 2.6-1.9 2.6-3.6V3.1Z" fill="currentColor"/></svg></span><span class="tnum">5</span><span class="tphrase">PP 28/2024</span></a></li>
+      <li class="d-none"><a href="#c6" aria-label="Claim 6, No source, enforcement"><span class="ttop"><span class="cstat">No source</span><svg class="ic" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><circle cx="6" cy="6" r="3.9" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="1.7 1.7"/></svg></span><span class="tnum">6</span><span class="tphrase">enforcement</span></a></li>
+      <li class="d-none"><a href="#c7" aria-label="Claim 7, No source, nicotine infographic"><span class="ttop"><span class="cstat">No source</span><svg class="ic" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><circle cx="6" cy="6" r="3.9" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="1.7 1.7"/></svg></span><span class="tnum">7</span><span class="tphrase">nicotine infographic</span></a></li>
+      <li class="d-quote"><a href="#c8" aria-label="Claim 8, Quote present, 23.12 percent"><span class="ttop"><span class="cstat">Quote present</span><svg class="ic" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M5.1 3.1H2.4v2.5h1.5c0 .9-.5 1.6-1.4 2.1l.5 1c1.7-.7 2.6-1.9 2.6-3.6V3.1Z" fill="currentColor"/><path d="M10.1 3.1H7.4v2.5h1.5c0 .9-.5 1.6-1.4 2.1l.5 1c1.7-.7 2.6-1.9 2.6-3.6V3.1Z" fill="currentColor"/></svg></span><span class="tnum">8</span><span class="tphrase">23.12 percent</span></a></li>
+      <li class="d-empty"><a href="#c9" aria-label="Claim 9, Empty, recommendation"><span class="ttop"><span class="cstat">Empty</span><svg class="ic" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><rect x="2.5" y="2.5" width="7" height="7" rx=".7" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></span><span class="tnum">9</span><span class="tphrase">recommendation</span></a></li>
+          </ol>
+        </div>
+        <ul class="key">
+          <li class="k-quote"><svg class="ic" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M5.1 3.1H2.4v2.5h1.5c0 .9-.5 1.6-1.4 2.1l.5 1c1.7-.7 2.6-1.9 2.6-3.6V3.1Z" fill="currentColor"/><path d="M10.1 3.1H7.4v2.5h1.5c0 .9-.5 1.6-1.4 2.1l.5 1c1.7-.7 2.6-1.9 2.6-3.6V3.1Z" fill="currentColor"/></svg>quote present</li>
+          <li class="k-none"><svg class="ic" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><circle cx="6" cy="6" r="3.9" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="1.7 1.7"/></svg>no source</li>
+          <li class="k-held"><svg class="ic" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><rect x="3.5" y="2.8" width="1.8" height="6.4" rx=".5" fill="currentColor"/><rect x="6.7" y="2.8" width="1.8" height="6.4" rx=".5" fill="currentColor"/></svg>held</li>
+          <li class="k-empty"><svg class="ic" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><rect x="2.5" y="2.5" width="7" height="7" rx=".7" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>empty</li>
+        </ul>
+        <div class="detailwrap">
+          <p class="pick">Pick a tile to see the sentence it came from.</p>
+          <div class="detail" id="c1"><div class="card"><p class="dstatus"><span class="chip b-quote"><svg class="ic" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M5.1 3.1H2.4v2.5h1.5c0 .9-.5 1.6-1.4 2.1l.5 1c1.7-.7 2.6-1.9 2.6-3.6V3.1Z" fill="currentColor"/><path d="M10.1 3.1H7.4v2.5h1.5c0 .9-.5 1.6-1.4 2.1l.5 1c1.7-.7 2.6-1.9 2.6-3.6V3.1Z" fill="currentColor"/></svg>Quote present</span></p><p class="dsrc" lang="id">Berdasarkan Survei Kesehatan Indonesia (SKI) 2023, Indonesia memiliki sekitar 70 juta perokok aktif, dengan 7,4% di antaranya berasal dari kelompok usia 10-18 tahun.</p><p class="dsum">Indonesia had about 70 million active smokers, per the 2023 Indonesian Health Survey.</p></div></div>
+      <div class="detail" id="c2"><div class="card"><p class="dstatus"><span class="chip b-held"><svg class="ic" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><rect x="3.5" y="2.8" width="1.8" height="6.4" rx=".5" fill="currentColor"/><rect x="6.7" y="2.8" width="1.8" height="6.4" rx=".5" fill="currentColor"/></svg>Held</span></p><p class="dsrc" lang="id">Berdasarkan Survei Kesehatan Indonesia (SKI) 2023, Indonesia memiliki sekitar 70 juta perokok aktif, dengan 7,4% di antaranya berasal dari kelompok usia 10-18 tahun.</p><p class="dsum">7.4%, read either as 7.4% of active smokers or as 7.4% of the 10-18 age group in the population. The sentence does not say which.</p></div></div>
+      <div class="detail" id="c3"><div class="card"><p class="dstatus"><span class="chip b-none"><svg class="ic" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><circle cx="6" cy="6" r="3.9" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="1.7 1.7"/></svg>No source</span></p><p class="dsrc" lang="id">Angka tersebut menunjukkan bahwa remaja masih menjadi kelompok yang rentan terpapar rokok, baik karena pengaruh lingkungan, teman sebaya, maupun mudahnya memperoleh rokok di pasaran.</p><p class="dsum">Adolescents remain a group vulnerable to exposure, through their surroundings, their peers, and how easily cigarettes can be bought.</p></div></div>
+      <div class="detail" id="c4"><div class="card"><p class="dstatus"><span class="chip b-none"><svg class="ic" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><circle cx="6" cy="6" r="3.9" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="1.7 1.7"/></svg>No source</span></p><p class="dsrc" lang="id">Kondisi ini tentu tidak hanya mengancam kesehatan generasi muda, tetapi juga berpotensi meningkatkan beban ekonomi akibat tingginya biaya pengobatan penyakit yang berkaitan dengan konsumsi tembakau.</p><p class="dsum">Smoking threatens young people&#x27;s health and may also raise the economic burden, through the cost of treating tobacco-related illness.</p></div></div>
+      <div class="detail" id="c5"><div class="card"><p class="dstatus"><span class="chip b-quote"><svg class="ic" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M5.1 3.1H2.4v2.5h1.5c0 .9-.5 1.6-1.4 2.1l.5 1c1.7-.7 2.6-1.9 2.6-3.6V3.1Z" fill="currentColor"/><path d="M10.1 3.1H7.4v2.5h1.5c0 .9-.5 1.6-1.4 2.1l.5 1c1.7-.7 2.6-1.9 2.6-3.6V3.1Z" fill="currentColor"/></svg>Quote present</span></p><p class="dsrc" lang="id">Sebagai respons terhadap kondisi tersebut, pemerintah menerbitkan PP Nomor 28 Tahun 2024 yang mengatur larangan penjualan rokok secara batangan, pembatasan promosi dan iklan, serta pelarangan penjualan rokok kepada individu berusia di bawah 21 tahun.</p><p class="dsum">Government Regulation 28/2024 bans single-stick sales, restricts promotion and advertising, and bans sales to anyone under 21.</p></div></div>
+      <div class="detail" id="c6"><div class="card"><p class="dstatus"><span class="chip b-none"><svg class="ic" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><circle cx="6" cy="6" r="3.9" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="1.7 1.7"/></svg>No source</span></p><p class="dsrc" lang="id">Namun, efektivitas kebijakan tersebut tidak hanya bergantung pada keberadaan aturan, melainkan juga pada konsistensi pengawasan dan kesadaran masyarakat dalam mematuhinya.</p><p class="dsum">Whether the regulation works depends not only on the rule existing, but also on enforcement and on public compliance.</p></div></div>
+      <div class="detail" id="c7"><div class="card"><p class="dstatus"><span class="chip b-none"><svg class="ic" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><circle cx="6" cy="6" r="3.9" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="1.7 1.7"/></svg>No source</span></p><p class="dsrc" lang="id">Media infografik mengenai bahaya nikotin dinilai mampu meningkatkan pemahaman remaja terhadap risiko rokok dan vape, sedangkan program Tabungan dan Edukasi Rokok (TEKO) berhasil meningkatkan pengetahuan peserta sebesar 23,12% serta memperbaiki sikap mereka terhadap perilaku merokok sebesar 15,43%.</p><p class="dsum">Infographics on the harm of nicotine are judged able to improve how well adolescents understand the risks of smoking and vaping.</p></div></div>
+      <div class="detail" id="c8"><div class="card"><p class="dstatus"><span class="chip b-quote"><svg class="ic" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M5.1 3.1H2.4v2.5h1.5c0 .9-.5 1.6-1.4 2.1l.5 1c1.7-.7 2.6-1.9 2.6-3.6V3.1Z" fill="currentColor"/><path d="M10.1 3.1H7.4v2.5h1.5c0 .9-.5 1.6-1.4 2.1l.5 1c1.7-.7 2.6-1.9 2.6-3.6V3.1Z" fill="currentColor"/></svg>Quote present</span></p><p class="dsrc" lang="id">Media infografik mengenai bahaya nikotin dinilai mampu meningkatkan pemahaman remaja terhadap risiko rokok dan vape, sedangkan program Tabungan dan Edukasi Rokok (TEKO) berhasil meningkatkan pengetahuan peserta sebesar 23,12% serta memperbaiki sikap mereka terhadap perilaku merokok sebesar 15,43%.</p><p class="dsum">The TEKO programme raised participants&#x27; knowledge by 23.12% and improved their attitude to smoking by 15.43%.</p></div></div>
+      <div class="detail" id="c9"><div class="card"><p class="dstatus"><span class="chip b-empty"><svg class="ic" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><rect x="2.5" y="2.5" width="7" height="7" rx=".7" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>Empty</span></p><p class="dsrc" lang="id">Oleh karena itu, upaya menekan angka perokok remaja sebaiknya dilakukan melalui kombinasi kebijakan yang tegas, edukasi yang berkelanjutan, serta keterlibatan keluarga, sekolah, dan masyarakat agar tercipta lingkungan yang mendukung gaya hidup sehat sejak usia dini</p><p class="dsum">Adolescent smoking should be pushed down through a combination of firm policy, sustained education, and the involvement of families, schools and communities.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s3 screen" id="register" aria-labelledby="register-h">
+    <span class="folio">03 / 03</span>
+    <div class="grid">
+      <div class="rail"><span class="num">03</span>register</div>
+      <div>
+        <h2 id="register-h">The register</h2>
+        <table class="ledger">
+          <colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"></colgroup>
+          <thead><tr><th scope="col">institution</th><th scope="col">claim</th><th scope="col">response status</th><th scope="col">date</th></tr></thead>
+          <tbody>
+            <tr><td data-label="institution">Language reviewer (illustration)</td><td data-label="claim">Claim 2</td><td data-label="response status"><span class="st s-held"><svg class="ic" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><rect x="3.5" y="2.8" width="1.8" height="6.4" rx=".5" fill="currentColor"/><rect x="6.7" y="2.8" width="1.8" height="6.4" rx=".5" fill="currentColor"/></svg>Held, referent unclear</span></td><td data-label="date">Illustrative</td></tr>
+        <tr><td data-label="institution">District health office (illustration)</td><td data-label="claim">Claim 1</td><td data-label="response status"><span class="st s-none"><svg class="ic" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><circle cx="6" cy="6" r="3.9" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="1.7 1.7"/></svg>No response</span></td><td data-label="date">—</td></tr>
+        <tr><td data-label="institution">Partner school (illustration)</td><td data-label="claim">Claim 7</td><td data-label="response status"><span class="st s-quote"><svg class="ic" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M5.1 3.1H2.4v2.5h1.5c0 .9-.5 1.6-1.4 2.1l.5 1c1.7-.7 2.6-1.9 2.6-3.6V3.1Z" fill="currentColor"/><path d="M10.1 3.1H7.4v2.5h1.5c0 .9-.5 1.6-1.4 2.1l.5 1c1.7-.7 2.6-1.9 2.6-3.6V3.1Z" fill="currentColor"/></svg>Asked for the underlying study</span></td><td data-label="date">—</td></tr>
+        <tr><td data-label="institution">Programme office (illustration)</td><td data-label="claim">Claim 8</td><td data-label="response status"><span class="st s-quote"><svg class="ic" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M5.1 3.1H2.4v2.5h1.5c0 .9-.5 1.6-1.4 2.1l.5 1c1.7-.7 2.6-1.9 2.6-3.6V3.1Z" fill="currentColor"/><path d="M10.1 3.1H7.4v2.5h1.5c0 .9-.5 1.6-1.4 2.1l.5 1c1.7-.7 2.6-1.9 2.6-3.6V3.1Z" fill="currentColor"/></svg>Figures disputed across language versions</span></td><td data-label="date">—</td></tr>
+          </tbody>
+        </table>
+        <p class="firm">A demonstration on one proposal: not a pilot, not a service, and not evidence that the approach works at scale.</p>
+        <footer><p class="fline">Claims split and labelled by hand; no language model, no extraction pipeline behind this page.</p>
+        <p class="small">One proposal. Nine claims. One ledger. Nothing else is claimed here.</p></footer>
+      </div>
+    </div>
+  </section>
+  <aside class="archive" aria-labelledby="archive-h">
+    <div class="grid">
+      <div></div>
+      <div>
+        <h2 id="archive-h">The archive this is built for</h2>
+        <dl class="archive-stats">
+          <div><dt>Proposals</dt><dd>3,884</dd></div>
+          <div><dt>Wikithon cycles</dt><dd>8</dd></div>
+          <div><dt>Languages</dt><dd>3</dd></div>
+          <div><dt>Policy brief topics</dt><dd>5</dd></div>
+        </dl>
+        <p class="archive-note">BASAibu Wiki’s archive is the intended scope; this demo uses one proposal.</p>
+      </div>
+    </div>
+  </aside>
+  </main>
+</div>
+
+<script>
+(function(){
+  var stage = document.getElementById('stage');
+  var layers = document.getElementById('layers');
+  var grip = document.getElementById('grip');
+  if (!stage || !grip || !layers) return;
+  var a = layers.querySelector('.layer');
+  var b = layers.querySelector('.layer.ban');
+  if (!a || !b) return;
+
+  // equalise the text above the figure so the two figures sit at the same x and y
+  function align(){
+    var pa = a.querySelector('.pre'), pb = b.querySelector('.pre');
+    pa.style.minHeight = ''; pb.style.minHeight = '';
+    var h = Math.max(pa.getBoundingClientRect().height, pb.getBoundingClientRect().height);
+    pa.style.minHeight = h + 'px'; pb.style.minHeight = h + 'px';
+  }
+  align();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(align);
+  window.addEventListener('resize', align);
+
+  var figswap = document.getElementById('figswap');
+  var HOME = 50, AWAY = 44;
+  var x = HOME;
+  function set(v){
+    x = Math.max(0, Math.min(100, v));
+    stage.style.setProperty('--x', x + '%');
+    grip.style.left = x + '%';
+    grip.setAttribute('aria-valuenow', Math.round(x));
+    grip.setAttribute('aria-valuetext', Math.round(x) + ' percent');
+    // the figure lives outside the wipe: it swaps whole, it is never cut
+    if (figswap) figswap.classList.toggle('is-ban', x < 50);
+    var fl = document.getElementById('figlabel');
+    if (fl) fl.textContent = (x < 50) ? 'Balinese version' : 'Indonesian version';
+  }
+  set(HOME);
+
+  var dragging = false;
+  function fromEvent(ev){
+    var r = stage.getBoundingClientRect();
+    set(((ev.clientX - r.left) / r.width) * 100);
+  }
+  stage.addEventListener('pointerdown', function(ev){
+    dragging = true; stage.setPointerCapture(ev.pointerId); fromEvent(ev); ev.preventDefault();
+  });
+  stage.addEventListener('pointermove', function(ev){ if (dragging) fromEvent(ev); });
+  ['pointerup','pointercancel'].forEach(function(t){
+    stage.addEventListener(t, function(ev){ dragging = false; try{stage.releasePointerCapture(ev.pointerId);}catch(e){} });
+  });
+  grip.addEventListener('keydown', function(ev){
+    var k = ev.key;
+    if (k === 'ArrowLeft' || k === 'ArrowDown') { set(x - 2); ev.preventDefault(); }
+    else if (k === 'ArrowRight' || k === 'ArrowUp') { set(x + 2); ev.preventDefault(); }
+    else if (k === 'Home') { set(0); ev.preventDefault(); }
+    else if (k === 'End') { set(100); ev.preventDefault(); }
+  });
+
+  // one move on arrival: across the halfway mark and back, so the figure is seen swapping
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce) {
+    var t0 = null, dur = 1100;
+    function step(t){
+      if (t0 === null) t0 = t;
+      var p = Math.min(1, (t - t0) / dur);
+      var e = (1 - Math.cos(Math.PI * p)) / 2;      // 0 -> 1 -> 0
+      set(HOME + (AWAY - HOME) * e);
+      if (p < 1) requestAnimationFrame(step);
+      else set(HOME);
+    }
+    requestAnimationFrame(step);
+  }
+
+  // each screen rises once when it comes into view
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, {rootMargin:'-10% 0px -10% 0px'});
+    [].forEach.call(document.querySelectorAll('.screen'), function(el){ io.observe(el); });
+  } else {
+    [].forEach.call(document.querySelectorAll('.screen'), function(el){ el.classList.add('in'); });
+  }
+})();
+</script>
+</body>
+</html>
