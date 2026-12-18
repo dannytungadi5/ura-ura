@@ -64,7 +64,7 @@ Claim numbers run from 1 to 15 across the page: 1 to 9 for this proposal, 10 to 
 
 ## Method
 
-1. **Read the proposal.** Both versions of the sentence are kept verbatim, punctuation included. The Balinese version has no percent sign on either figure; the page does not add one.
+1. **Read the proposal.** Both versions of the sentence are kept as they are written, punctuation included. The published page renders the Balinese sentence without a percent sign on either figure, so the quote follows that render; the proposal's stored text carries the signs, and the page does not add or remove them.
 2. **Split into claims.** Each claim is a phrase that could be checked on its own.
 3. **Compare claims.** Claims that agree are grouped, conflicting claims are flagged, and gaps are listed as open questions rather than filled in.
 
@@ -88,7 +88,7 @@ Sources: [Category:WikithonResponse](https://basaibubali.org/Category:WikithonRe
 - Two proposals, two sentence pairs, fifteen claims. Nothing here generalises to the rest of the archive.
 - "Cited in proposal" means a source is named, not that it was opened. No source was checked.
 - The two figures conflict and this page does not resolve them. It shows both, in place, and says so.
-- The Balinese text is reproduced as published, including its missing percent signs and its missing closing full stop.
+- The Balinese text is reproduced as the published page renders it, without the percent signs and the closing full stop that render drops. The proposal's stored text carries the percent signs.
 - The page is static HTML, CSS and JavaScript with no build step, no analytics and no requests to third parties.
 - The drag comparison needs a pointer or a keyboard and works from 640 px wide; below that the two versions stack and the handle is hidden. See "The drag comparison" above for how it opens and how the cut follows words.
 

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.4 — 18 December 2026
+
+- The note under the two figures no longer says the Balinese version omits the percent signs. It says the published page renders the Balinese sentence without them, that the quote follows that render, and that the proposal's stored text carries them. The disagreement it describes is unchanged: the second figure is 15,43% in Indonesian and 4.3 in Balinese.
+- README's method step and limits say the same thing, in the same terms.
+
 ## 1.3.3 — 18 December 2026
 
 - The disagreement card now prints both sentences in full, Indonesian and Balinese, with the two figures marked in each. The comparison at the top of the page still shows the closing line of each, and the card says so, so the page no longer claims that a sentence is quoted in full when it is not.
