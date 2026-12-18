@@ -58,14 +58,16 @@ The archive-wide comparison drawn in the method section is proposed work. It has
 
 ## Archive counts
 
-Counts describe BASAibu Wiki Bali only, checked on 18 December 2026 (UTC+8).
+Counts for the four BASAibu wikis, checked on 18 December 2026 (UTC+8). They move as entries are added.
 
 | Count | What was counted |
 | ---: | --- |
-| 3,884 | Non-redirect pages in the `WikithonResponse` namespace (5552), counted by paging the `allpages` API with `aplimit=500` across eight responses. |
-| 8 | Parent Wikithon cycle pages in `Category:Wikithon`. |
-| 3 | Instruction languages published: Balinese, Indonesian and English. |
-| 5 | Distinct policy brief topics, after excluding the test page and merging one duplicate topic, among six PDF entries in `Category:PolicyPaper`. |
+| 12,454 | Entries in `Category:WikithonResponse`: Bali 3,879, South Sulawesi 3,446, South and East Kalimantan 3,400, West Nusa Tenggara 1,729. |
+| 20 | Policy briefs published across the four wikis in `Category:PolicyPaper`, after leaving out three test pages, one sample page and one duplicate topic. |
+| 4 | Local languages the wikis publish in: Balinese, Makassarese and Buginese, Banjarese, Sasak. Indonesian and English run alongside them. |
+| 2021 | The year Wikithons started, in Bali and South Sulawesi; South and East Kalimantan and West Nusa Tenggara followed. |
+
+Sources: [Category:WikithonResponse](https://basaibubali.org/Category:WikithonResponse) and [Category:PolicyPaper](https://basaibubali.org/Category:PolicyPaper) on each of the four wikis ([Bali](https://basaibubali.org/), [South Sulawesi](https://basaibusulsel.org/), [South and East Kalimantan](https://basaibukalimantan.org/), [West Nusa Tenggara](https://basaibuntb.org/)); the languages from [basaibu.org](https://basaibu.org/); the 2021 start from [the programme's endline study](https://basaibu.org/wp-content/uploads/2024/10/FINAL-ENDLINE-REPORT-SMERU-ENGLISH.pdf).
 
 ## Limits
 

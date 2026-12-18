@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.0 — 18 December 2026
+
+- Archive counts now cover the four BASAibu wikis instead of the Bali wiki alone: 12,454 proposals (Bali 3,879, South Sulawesi 3,446, South and East Kalimantan 3,400, West Nusa Tenggara 1,729), 20 policy briefs, four local languages plus Indonesian and English, and Wikithons since 2021. The earlier figures (3,884 pages, 8 cycle pages, 3 instruction languages, 5 brief topics) described the Bali wiki only and did not match the four-wiki archive.
+- The language step in the method now says each entry stays in the language it was written in, rather than naming three languages.
+- The demo's own claims are unchanged: one proposal, two language versions, nine claims, and the 15,43% / 4.3 disagreement.
+
 ## 1.1.0 — 18 December 2026
 
 - The first screen now says what the demo is: a public demo of BASAibu Wiki, and what it shows for a claim.
