@@ -76,14 +76,14 @@ Counts for the four BASAibu wikis, checked on 18 December 2026 (UTC+8). They mov
 | ---: | --- |
 | 12,454 | Entries in `Category:WikithonResponse`: Bali 3,879, South Sulawesi 3,446, South and East Kalimantan 3,400, West Nusa Tenggara 1,729. |
 | 20 | Policy briefs published across the four wikis in `Category:PolicyPaper`, after leaving out three test pages, one sample page and one duplicate topic. |
-| 4 | Local languages the wikis publish in: Balinese, Makassarese and Buginese, Banjarese, Sasak. Indonesian and English run alongside them. |
+| 5 | Local languages the wikis publish in: Balinese, Makassarese and Buginese, Banjarese, Sasak. Indonesian and English run alongside them. |
 | 2021 | The year Wikithons started, in Bali and South Sulawesi; South and East Kalimantan and West Nusa Tenggara followed. |
 
 Sources: [Category:WikithonResponse](https://basaibubali.org/Category:WikithonResponse) and [Category:PolicyPaper](https://basaibubali.org/Category:PolicyPaper) on each of the four wikis ([Bali](https://basaibubali.org/), [South Sulawesi](https://basaibusulsel.org/), [South and East Kalimantan](https://basaibukalimantan.org/), [West Nusa Tenggara](https://basaibuntb.org/)); the languages from [basaibu.org](https://basaibu.org/); the 2021 start from [the programme's endline study](https://basaibu.org/wp-content/uploads/2024/10/FINAL-ENDLINE-REPORT-SMERU-ENGLISH.pdf).
 
 ## Limits
 
-- One proposal, one sentence pair, nine claims. Nothing here generalises to the rest of the archive.
+- Two proposals, two sentence pairs, fifteen claims. Nothing here generalises to the rest of the archive.
 - "Cited in proposal" means a source is named, not that it was opened. No source was checked.
 - The two figures conflict and this page does not resolve them. It shows both, in place, and says so.
 - The Balinese text is reproduced as published, including its missing percent signs and its missing closing full stop.

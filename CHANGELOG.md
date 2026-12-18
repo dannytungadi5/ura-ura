@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.1 — 18 December 2026
+
+- The local-language count now reads 5, which is what its own note names: Balinese, Makassarese, Buginese, Banjarese and Sasak. The figure of 4 in 1.2.0 counted wikis, not languages.
+- A line under the Makassarese quote says that the published page strips diacritics and apostrophes when it renders that section, so the sentence as rendered there differs from the stored text this demo quotes. The quote itself is unchanged.
+- The reasons for Claim 01 and Claim 06 now match the labels the page gives them: a design statement labelled a recommendation, and an argued position labelled an interpretation.
+
 ## 1.3.0 — 18 December 2026
 
 - Second proposal added: "A Tranquil Oasis in the Heart of the City: The Secret of the Mindful Village", published on BASAibu Wiki Sulsel for the mental-health Wikithon. Its Makassarese and Buginese versions are quoted in full for one sentence, with the vague part marked in both, and six claims are traced back to the sentences they came from, each with a label and a reason.
