@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.3.3 — 18 December 2026
+
+- The disagreement card now prints both sentences in full, Indonesian and Balinese, with the two figures marked in each. The comparison at the top of the page still shows the closing line of each, and the card says so, so the page no longer claims that a sentence is quoted in full when it is not.
+- The tagline says the demo is built on published BASAibu Wiki proposals, instead of reading as if the demo belonged to BASAibu.
+- Title, page description and social-card text describe what the page shows: two proposals, fifteen claims, each traced to its sentence.
+- The 404 page sends readers to the fifteen claims rather than nine.
+- The footer moved to the end of the page, after the archive and the method, so the page no longer reads as if it ended at the register.
+- The section counters now count six sections: the archive is 05 and the method is 06, and both carry a numbered rail like the rest.
+- Claim numbers run 1 to 15 across the page. The second proposal's claims are 10 to 15, so the register's "Claim 02" can only mean one claim.
+- The register no longer calls the reader comment the only public response attached to the proposal. It says what is known: the comment is a public response attached to it and answers it as a whole.
+- README says where the two full sentences are printed, gives the claim numbering, and lists CHANGELOG.md among the files.
+
 ## 1.3.2 — 18 December 2026
 
 - The "Wikithons since 2021" note no longer says the other two wikis have no start date on basaibu.org. That site gives 2024 for the start of the Kalimantan collaboration and the West Nusa Tenggara replication project, which is not a wiki launch date or a first Wikithon, and the note says so.

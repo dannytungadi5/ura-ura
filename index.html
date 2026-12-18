@@ -4,13 +4,13 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>Ura-ura | one sentence, two versions, two figures</title>
-<meta content="Two published proposals from BASAibu Wiki: one in Indonesian and Balinese, one in Makassarese and Buginese. Every claim traced back to the sentence it came from, including the sentence where the two versions disagree." name="description"/>
+<title>Ura-ura | two proposals, fifteen claims, each traced to its sentence</title>
+<meta content="Fifteen claims from two published BASAibu Wiki proposals, each traced back to the sentence it came from, including the one sentence where the two language versions disagree." name="description"/>
 <meta content="#F5E6D6" name="theme-color"/>
 <meta content="website" property="og:type"/>
 <meta content="Ura-ura" property="og:site_name"/>
-<meta content="One sentence, two versions, two figures" property="og:title"/>
-<meta content="The Indonesian sentence says 15,43%. The Balinese sentence says 4.3. Both are shown in full, with the figure marked." property="og:description"/>
+<meta content="Two proposals, fifteen claims, each traced to its sentence" property="og:title"/>
+<meta content="Fifteen claims from two published proposals, each traced to its sentence, including the one sentence where the Indonesian and Balinese versions give different figures." property="og:description"/>
 <meta content="https://ura-ura.pages.dev/" property="og:url"/>
 <meta content="https://ura-ura.pages.dev/og.png" property="og:image"/>
 <meta content="image/png" property="og:image:type"/>
@@ -234,7 +234,7 @@
     html.js .screen .grid{opacity:1;transform:none}
   }
 
-  .archive{padding:48px 0 56px}
+  .archive{padding:48px 0 56px;position:relative}
   .archive h2{font-family:var(--sans);font-size:1.18rem;font-weight:700;margin:0 0 20px}
   .archive-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;border-block:1px solid var(--line-strong)}
   .archive-stats>div{display:flex;flex-direction:column-reverse;justify-content:start;gap:.25rem;padding:14px 10px 14px 14px;border-left:1px solid var(--line)}
@@ -264,7 +264,7 @@
   .evidence-grid dd{margin:0;font-family:var(--mono);font-size:1.4rem;font-weight:700;line-height:1.1;color:var(--green);font-variant-numeric:tabular-nums}
   .evidence-grid div + div dd{color:var(--vermilion)}
   .evidence-note{margin:12px 0 0;font-size:.86rem;color:var(--ink-soft);line-height:1.5}
-  .method{border-block:1px solid var(--line-strong);padding:48px 0 56px}
+  .method{border-block:1px solid var(--line-strong);padding:48px 0 56px;position:relative}
   .method h2{font-family:var(--sans);font-weight:700;font-size:clamp(1.3rem,2.5vw,1.68rem);margin:0 0 8px;letter-spacing:-.025em}
   .method-note{max-width:57ch;margin:0;color:var(--ink-soft);font-size:.95rem;line-height:1.5}
   .method-tag{font-family:var(--mono);font-size:.84rem;letter-spacing:.06em;color:var(--green);margin:0 0 8px;text-transform:uppercase}
@@ -342,6 +342,8 @@
   .conflict p{margin:0 0 8px;font-size:.98rem;line-height:1.55;color:var(--ink-soft)}
   .conflict p:last-child{margin-bottom:0}
   .conflict strong{color:var(--ink);font-variant-numeric:tabular-nums}
+  .conflict .pair{margin:16px 0 4px}
+  .conflict .pair .dsrc{font-size:1.02rem;line-height:1.6;color:var(--ink)}
   .conflict a{display:inline-flex;align-items:center;min-height:44px;color:var(--green);text-underline-offset:3px}
   html.js .grip.is-end .knob{transform:translate(-100%,100%)}
   html.js .grip.is-start .knob{transform:translate(0,100%)}
@@ -371,10 +373,10 @@
 <body>
 <div class="wrap">
 <header class="top"><h1 class="wordmark"><img alt="" height="30" src="mark.svg" width="63"/>Ura-ura</h1>
-<p class="tagline">Ura-ura is a public demo of BASAibu Wiki: two published proposals, in Balinese, Makassarese and Buginese, where every claim can be followed back to the sentence it came from.</p></header>
+<p class="tagline">Ura-ura is a public demo built on published BASAibu Wiki proposals: two of them, in Balinese, Makassarese and Buginese, where every claim can be followed back to the sentence it came from.</p></header>
 <main>
 <section aria-label="One sentence, two versions" class="s1 screen">
-<span class="folio">01 / 04</span>
+<span class="folio">01 / 06</span>
 <div class="grid">
 <div class="rail"><span class="num">01</span>sentence</div>
 <div>
@@ -402,7 +404,7 @@
 </div>
 </section>
 <section aria-labelledby="claims-h" class="s2 screen" id="claims">
-<span class="folio">02 / 04</span>
+<span class="folio">02 / 06</span>
 <div class="grid">
 <div class="rail"><span class="num">02</span>claims</div>
 <div>
@@ -424,7 +426,11 @@
 <p class="method-tag">Disagreement · one sentence</p>
 <h3>The two versions give different figures</h3>
 <p>The Indonesian sentence gives the second figure as <strong>15,43%</strong>. The Balinese sentence gives the same figure as <strong>4.3</strong>, and gives the first figure as <strong>23,12</strong> where the Indonesian sentence gives <strong>23,12%</strong>.</p>
-<p>Both sentences are quoted in full on this page and both are in the published proposal. This demo shows the difference and does not decide which figure is right.</p>
+<div class="pair">
+<div class="paircol"><span class="tag">Indonesian version, in full</span><p class="dsrc" lang="id">Media infografik mengenai bahaya nikotin dinilai mampu meningkatkan pemahaman remaja terhadap risiko rokok dan vape, sedangkan program Tabungan dan Edukasi Rokok (TEKO) berhasil meningkatkan pengetahuan peserta sebesar <mark>23,12%</mark> serta memperbaiki sikap mereka terhadap perilaku merokok sebesar <mark>15,43%</mark>.</p></div>
+<div class="paircol"><span class="tag">Balinese version, in full</span><p class="dsrc" lang="ban">Infografis sane nyinahang baya nikotin sampun mabukti prasida nincapang pangresepan para remaja indik pikobet sane mapaiketan sareng ngroko lan vaping, nanging program Pendidikan lan Tabungan Rokok TEKO prasida nincapang kaweruhan pamilet antuk <mark>23,12</mark> lan nincapang sikapnyane majeng ring ngroko antuk <mark>4.3</mark></p></div>
+</div>
+<p>Both sentences are quoted in full here, and both are in the published proposal; the comparison at the top of the page shows the closing line of each. This demo shows the difference and does not decide which figure is right.</p>
 <p><a href="https://basaibubali.org/WikithonResponse:A_Smoke-Free_Future_Starts_Today:_Strengthening_Education_and_Tobacco_Control_in_Indonesia" rel="noopener noreferrer" target="_blank">Read both versions in the published proposal</a></p>
 </div>
 <ul class="key"><li class="k-quote"><svg aria-hidden="true" class="ic" focusable="false" viewbox="0 0 12 12"><path d="M5.1 3.1H2.4v2.5h1.5c0 .9-.5 1.6-1.4 2.1l.5 1c1.7-.7 2.6-1.9 2.6-3.6V3.1Z" fill="currentColor"></path><path d="M10.1 3.1H7.4v2.5h1.5c0 .9-.5 1.6-1.4 2.1l.5 1c1.7-.7 2.6-1.9 2.6-3.6V3.1Z" fill="currentColor"></path></svg>Cited in proposal</li><li class="k-arg"><svg aria-hidden="true" class="ic" focusable="false" viewbox="0 0 12 12"><path d="M2.6 4.1h6.8M2.6 7.9h4.6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.3"></path></svg>Interpretation</li><li class="k-none"><svg aria-hidden="true" class="ic" focusable="false" viewbox="0 0 12 12"><circle cx="6" cy="6" fill="none" r="3.9" stroke="currentColor" stroke-dasharray="1.7 1.7" stroke-width="1.3"></circle></svg>No citation</li><li class="k-empty"><svg aria-hidden="true" class="ic" focusable="false" viewbox="0 0 12 12"><rect fill="none" height="7" rx=".7" stroke="currentColor" stroke-width="1.3" width="7" x="2.5" y="2.5"></rect></svg>Recommendation</li></ul><p class="key-expl"><strong>Cited in proposal:</strong> the proposal names a source. <strong>Interpretation:</strong> the passage reads or argues, and reports no measurement, so there is no source to cite. <strong>No citation:</strong> the text names no source for a factual claim. <strong>Recommendation:</strong> a proposal for action, not a measured finding.</p>
@@ -450,7 +456,7 @@
 </div>
 </section>
 <section aria-labelledby="sulsel-h" class="s2 screen" id="sulsel">
-<span class="folio">03 / 04</span>
+<span class="folio">03 / 06</span>
 <div class="grid">
 <div class="rail"><span class="num">03</span>second proposal</div>
 <div>
@@ -468,53 +474,50 @@
 </div>
 <div class="sheet">
 <ol class="tiles">
-<li class="d-empty"><a aria-controls="s1" aria-expanded="false" aria-label="Claim 01, Recommendation, Desa Mindful" href="#s1"><span class="ttop"><span class="cstat">Recommendation</span><svg aria-hidden="true" class="ic" focusable="false" viewbox="0 0 12 12"><rect fill="none" height="7" rx=".7" stroke="currentColor" stroke-width="1.3" width="7" x="2.5" y="2.5"></rect></svg></span><span class="tnum">01</span><span class="tphrase">Desa Mindful</span></a></li>
-<li class="d-none"><a aria-controls="s2" aria-expanded="false" aria-label="Claim 02, No citation, several developed countries" href="#s2"><span class="ttop"><span class="cstat">No citation</span><svg aria-hidden="true" class="ic" focusable="false" viewbox="0 0 12 12"><circle cx="6" cy="6" fill="none" r="3.9" stroke="currentColor" stroke-dasharray="1.7 1.7" stroke-width="1.3"></circle></svg></span><span class="tnum">02</span><span class="tphrase">several developed countries</span></a></li>
-<li class="d-arg"><a aria-controls="s3" aria-expanded="false" aria-label="Claim 03, Interpretation, fits gotong royong" href="#s3"><span class="ttop"><span class="cstat">Interpretation</span><svg aria-hidden="true" class="ic" focusable="false" viewbox="0 0 12 12"><path d="M2.6 4.1h6.8M2.6 7.9h4.6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.3"></path></svg></span><span class="tnum">03</span><span class="tphrase">fits gotong royong</span></a></li>
-<li class="d-empty"><a aria-controls="s4" aria-expanded="false" aria-label="Claim 04, Recommendation, an hour with phones off" href="#s4"><span class="ttop"><span class="cstat">Recommendation</span><svg aria-hidden="true" class="ic" focusable="false" viewbox="0 0 12 12"><rect fill="none" height="7" rx=".7" stroke="currentColor" stroke-width="1.3" width="7" x="2.5" y="2.5"></rect></svg></span><span class="tnum">04</span><span class="tphrase">an hour with phones off</span></a></li>
-<li class="d-arg"><a aria-controls="s5" aria-expanded="false" aria-label="Claim 05, Interpretation, stickers as a language" href="#s5"><span class="ttop"><span class="cstat">Interpretation</span><svg aria-hidden="true" class="ic" focusable="false" viewbox="0 0 12 12"><path d="M2.6 4.1h6.8M2.6 7.9h4.6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.3"></path></svg></span><span class="tnum">05</span><span class="tphrase">stickers as a language</span></a></li>
-<li class="d-arg"><a aria-controls="s6" aria-expanded="false" aria-label="Claim 06, Interpretation, a shared responsibility" href="#s6"><span class="ttop"><span class="cstat">Interpretation</span><svg aria-hidden="true" class="ic" focusable="false" viewbox="0 0 12 12"><path d="M2.6 4.1h6.8M2.6 7.9h4.6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.3"></path></svg></span><span class="tnum">06</span><span class="tphrase">a shared responsibility</span></a></li>
+<li class="d-empty"><a aria-controls="s1" aria-expanded="false" aria-label="Claim 10, Recommendation, Desa Mindful" href="#s1"><span class="ttop"><span class="cstat">Recommendation</span><svg aria-hidden="true" class="ic" focusable="false" viewbox="0 0 12 12"><rect fill="none" height="7" rx=".7" stroke="currentColor" stroke-width="1.3" width="7" x="2.5" y="2.5"></rect></svg></span><span class="tnum">10</span><span class="tphrase">Desa Mindful</span></a></li>
+<li class="d-none"><a aria-controls="s2" aria-expanded="false" aria-label="Claim 11, No citation, several developed countries" href="#s2"><span class="ttop"><span class="cstat">No citation</span><svg aria-hidden="true" class="ic" focusable="false" viewbox="0 0 12 12"><circle cx="6" cy="6" fill="none" r="3.9" stroke="currentColor" stroke-dasharray="1.7 1.7" stroke-width="1.3"></circle></svg></span><span class="tnum">11</span><span class="tphrase">several developed countries</span></a></li>
+<li class="d-arg"><a aria-controls="s3" aria-expanded="false" aria-label="Claim 12, Interpretation, fits gotong royong" href="#s3"><span class="ttop"><span class="cstat">Interpretation</span><svg aria-hidden="true" class="ic" focusable="false" viewbox="0 0 12 12"><path d="M2.6 4.1h6.8M2.6 7.9h4.6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.3"></path></svg></span><span class="tnum">12</span><span class="tphrase">fits gotong royong</span></a></li>
+<li class="d-empty"><a aria-controls="s4" aria-expanded="false" aria-label="Claim 13, Recommendation, an hour with phones off" href="#s4"><span class="ttop"><span class="cstat">Recommendation</span><svg aria-hidden="true" class="ic" focusable="false" viewbox="0 0 12 12"><rect fill="none" height="7" rx=".7" stroke="currentColor" stroke-width="1.3" width="7" x="2.5" y="2.5"></rect></svg></span><span class="tnum">13</span><span class="tphrase">an hour with phones off</span></a></li>
+<li class="d-arg"><a aria-controls="s5" aria-expanded="false" aria-label="Claim 14, Interpretation, stickers as a language" href="#s5"><span class="ttop"><span class="cstat">Interpretation</span><svg aria-hidden="true" class="ic" focusable="false" viewbox="0 0 12 12"><path d="M2.6 4.1h6.8M2.6 7.9h4.6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.3"></path></svg></span><span class="tnum">14</span><span class="tphrase">stickers as a language</span></a></li>
+<li class="d-arg"><a aria-controls="s6" aria-expanded="false" aria-label="Claim 15, Interpretation, a shared responsibility" href="#s6"><span class="ttop"><span class="cstat">Interpretation</span><svg aria-hidden="true" class="ic" focusable="false" viewbox="0 0 12 12"><path d="M2.6 4.1h6.8M2.6 7.9h4.6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.3"></path></svg></span><span class="tnum">15</span><span class="tphrase">a shared responsibility</span></a></li>
 </ol>
 </div>
 <p class="register-note"><strong>This proposal names no source anywhere in its text,</strong> so none of its claims carries the <q>Cited in proposal</q> label. That is a finding about the proposal, not about the idea in it.</p>
 <div class="detailwrap">
 <p class="pick">Pick a tile to see the sentence it came from.</p>
-<div class="detail" id="s1"><div class="card"><h3 tabindex="-1">Claim 01: A village built around mental calm</h3><p class="dstatus"><span class="chip b-empty"><svg aria-hidden="true" class="ic" focusable="false" viewbox="0 0 12 12"><rect fill="none" height="7" rx=".7" stroke="currentColor" stroke-width="1.3" width="7" x="2.5" y="2.5"></rect></svg>Recommendation</span></p><p class="dsrc" lang="mak">Iyyaé kampong, nakiasseng "Desa Mindful," <mark>nipare' untu' ammemperaki kasalamakkang mentalna tungke' tau ammantang</mark>.</p><p class="dsum">The proposal puts forward a village designed around mental calm for the people who live in it.</p><p class="reason"><strong>Why this label:</strong> It sets out what the village is for rather than reporting a result: a design decision, not a measured finding.</p><p class="dev"><a href="https://basaibusulsel.org/WikithonResponse:A_Tranquil_Oasis_in_the_Heart_of_the_City:_The_Secret_of_the_Mindful_Village" rel="noopener noreferrer" target="_blank">Source sentence in the published proposal</a></p></div></div>
-<div class="detail" id="s2"><div class="card"><h3 tabindex="-1">Claim 02: Already used in several developed countries</h3><p class="dstatus"><span class="chip b-none"><svg aria-hidden="true" class="ic" focusable="false" viewbox="0 0 12 12"><circle cx="6" cy="6" fill="none" r="3.9" stroke="currentColor" stroke-dasharray="1.7 1.7" stroke-width="1.3"></circle></svg>No citation</span></p><p class="dsrc" lang="mak">Iyanaé Desa Mindful, séddi konsep iya le'ba' nipaké ri <mark>pira-pira negara maju</mark>, sibawa ammaiki ambéré inspirasi Indonesia.</p><p class="dsum">The proposal says the idea has already been used in several developed countries.</p><p class="reason"><strong>Why this label:</strong> No country and no source is named for the claim, and this page does not add one.</p><p class="dev"><a href="https://basaibusulsel.org/WikithonResponse:A_Tranquil_Oasis_in_the_Heart_of_the_City:_The_Secret_of_the_Mindful_Village" rel="noopener noreferrer" target="_blank">Source sentence in the published proposal</a></p></div></div>
-<div class="detail" id="s3"><div class="card"><h3 tabindex="-1">Claim 03: Mindfulness fits local practice</h3><p class="dstatus"><span class="chip b-arg"><svg aria-hidden="true" class="ic" focusable="false" viewbox="0 0 12 12"><path d="M2.6 4.1h6.8M2.6 7.9h4.6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.3"></path></svg>Interpretation</span></p><p class="dsrc" lang="mak">Sibawa ampaké konsep mindfulness ri lalang <mark>budaya gotong royong</mark> iya le'ba' accocok ri lalanna, akkulleki ampare' komunitas iya massipa'rellé sibawa ammaiki.</p><p class="dsum">The proposal argues that mindfulness fits the local gotong royong habit, so a community would take it up.</p><p class="reason"><strong>Why this label:</strong> It argues why the idea would suit the place. It reports no measurement.</p><p class="dev"><a href="https://basaibusulsel.org/WikithonResponse:A_Tranquil_Oasis_in_the_Heart_of_the_City:_The_Secret_of_the_Mindful_Village" rel="noopener noreferrer" target="_blank">Source sentence in the published proposal</a></p></div></div>
-<div class="detail" id="s4"><div class="card"><h3 tabindex="-1">Claim 04: A set hour with phones off</h3><p class="dstatus"><span class="chip b-empty"><svg aria-hidden="true" class="ic" focusable="false" viewbox="0 0 12 12"><rect fill="none" height="7" rx=".7" stroke="currentColor" stroke-width="1.3" width="7" x="2.5" y="2.5"></rect></svg>Recommendation</span></p><p class="dsrc" lang="mak">Pamarenta daéra akkullei <mark>mengatur jam khusus</mark> ri onrongngé tau andallekang nitarima ammatei ponselna sibawa nikmati mémmé'é.</p><p class="dsum">The regional government could set a special hour when visitors switch their phones off and sit quietly.</p><p class="reason"><strong>Why this label:</strong> It recommends an action for government. It reports no result, because none has been measured.</p><p class="dev"><a href="https://basaibusulsel.org/WikithonResponse:A_Tranquil_Oasis_in_the_Heart_of_the_City:_The_Secret_of_the_Mindful_Village" rel="noopener noreferrer" target="_blank">Source sentence in the published proposal</a></p></div></div>
-<div class="detail" id="s5"><div class="card"><h3 tabindex="-1">Claim 05: Stickers as a shared language</h3><p class="dstatus"><span class="chip b-arg"><svg aria-hidden="true" class="ic" focusable="false" viewbox="0 0 12 12"><path d="M2.6 4.1h6.8M2.6 7.9h4.6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.3"></path></svg>Interpretation</span></p><p class="dsrc" lang="mak">Stiker warna-warni sibawa paseng-paseng céddé' mancaji <mark>basa univérsal</mark> iya ampakkutana atinna tungke' tau ammantang.</p><p class="dsum">Colourful stickers and small signs are described as a universal language that asks how each resident is feeling.</p><p class="reason"><strong>Why this label:</strong> It says what the stickers would do to how people talk to each other. No source or measurement is given.</p><p class="dev"><a href="https://basaibusulsel.org/WikithonResponse:A_Tranquil_Oasis_in_the_Heart_of_the_City:_The_Secret_of_the_Mindful_Village" rel="noopener noreferrer" target="_blank">Source sentence in the published proposal</a></p></div></div>
-<div class="detail" id="s6"><div class="card"><h3 tabindex="-1">Claim 06: Everyone is responsible</h3><p class="dstatus"><span class="chip b-arg"><svg aria-hidden="true" class="ic" focusable="false" viewbox="0 0 12 12"><path d="M2.6 4.1h6.8M2.6 7.9h4.6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.3"></path></svg>Interpretation</span></p><p class="dsrc" lang="mak">Saba' ri akkhérna, kasalamakkang mental iyanaritu <mark>tanggung jawab massama</mark>.</p><p class="dsum">The proposal closes by saying that mental health is a responsibility shared by everyone.</p><p class="reason"><strong>Why this label:</strong> It argues a position about who is responsible for mental health. It reports no measurement, so there is no source to cite.</p><p class="dev"><a href="https://basaibusulsel.org/WikithonResponse:A_Tranquil_Oasis_in_the_Heart_of_the_City:_The_Secret_of_the_Mindful_Village" rel="noopener noreferrer" target="_blank">Source sentence in the published proposal</a></p></div></div>
+<div class="detail" id="s1"><div class="card"><h3 tabindex="-1">Claim 10: A village built around mental calm</h3><p class="dstatus"><span class="chip b-empty"><svg aria-hidden="true" class="ic" focusable="false" viewbox="0 0 12 12"><rect fill="none" height="7" rx=".7" stroke="currentColor" stroke-width="1.3" width="7" x="2.5" y="2.5"></rect></svg>Recommendation</span></p><p class="dsrc" lang="mak">Iyyaé kampong, nakiasseng "Desa Mindful," <mark>nipare' untu' ammemperaki kasalamakkang mentalna tungke' tau ammantang</mark>.</p><p class="dsum">The proposal puts forward a village designed around mental calm for the people who live in it.</p><p class="reason"><strong>Why this label:</strong> It sets out what the village is for rather than reporting a result: a design decision, not a measured finding.</p><p class="dev"><a href="https://basaibusulsel.org/WikithonResponse:A_Tranquil_Oasis_in_the_Heart_of_the_City:_The_Secret_of_the_Mindful_Village" rel="noopener noreferrer" target="_blank">Source sentence in the published proposal</a></p></div></div>
+<div class="detail" id="s2"><div class="card"><h3 tabindex="-1">Claim 11: Already used in several developed countries</h3><p class="dstatus"><span class="chip b-none"><svg aria-hidden="true" class="ic" focusable="false" viewbox="0 0 12 12"><circle cx="6" cy="6" fill="none" r="3.9" stroke="currentColor" stroke-dasharray="1.7 1.7" stroke-width="1.3"></circle></svg>No citation</span></p><p class="dsrc" lang="mak">Iyanaé Desa Mindful, séddi konsep iya le'ba' nipaké ri <mark>pira-pira negara maju</mark>, sibawa ammaiki ambéré inspirasi Indonesia.</p><p class="dsum">The proposal says the idea has already been used in several developed countries.</p><p class="reason"><strong>Why this label:</strong> No country and no source is named for the claim, and this page does not add one.</p><p class="dev"><a href="https://basaibusulsel.org/WikithonResponse:A_Tranquil_Oasis_in_the_Heart_of_the_City:_The_Secret_of_the_Mindful_Village" rel="noopener noreferrer" target="_blank">Source sentence in the published proposal</a></p></div></div>
+<div class="detail" id="s3"><div class="card"><h3 tabindex="-1">Claim 12: Mindfulness fits local practice</h3><p class="dstatus"><span class="chip b-arg"><svg aria-hidden="true" class="ic" focusable="false" viewbox="0 0 12 12"><path d="M2.6 4.1h6.8M2.6 7.9h4.6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.3"></path></svg>Interpretation</span></p><p class="dsrc" lang="mak">Sibawa ampaké konsep mindfulness ri lalang <mark>budaya gotong royong</mark> iya le'ba' accocok ri lalanna, akkulleki ampare' komunitas iya massipa'rellé sibawa ammaiki.</p><p class="dsum">The proposal argues that mindfulness fits the local gotong royong habit, so a community would take it up.</p><p class="reason"><strong>Why this label:</strong> It argues why the idea would suit the place. It reports no measurement.</p><p class="dev"><a href="https://basaibusulsel.org/WikithonResponse:A_Tranquil_Oasis_in_the_Heart_of_the_City:_The_Secret_of_the_Mindful_Village" rel="noopener noreferrer" target="_blank">Source sentence in the published proposal</a></p></div></div>
+<div class="detail" id="s4"><div class="card"><h3 tabindex="-1">Claim 13: A set hour with phones off</h3><p class="dstatus"><span class="chip b-empty"><svg aria-hidden="true" class="ic" focusable="false" viewbox="0 0 12 12"><rect fill="none" height="7" rx=".7" stroke="currentColor" stroke-width="1.3" width="7" x="2.5" y="2.5"></rect></svg>Recommendation</span></p><p class="dsrc" lang="mak">Pamarenta daéra akkullei <mark>mengatur jam khusus</mark> ri onrongngé tau andallekang nitarima ammatei ponselna sibawa nikmati mémmé'é.</p><p class="dsum">The regional government could set a special hour when visitors switch their phones off and sit quietly.</p><p class="reason"><strong>Why this label:</strong> It recommends an action for government. It reports no result, because none has been measured.</p><p class="dev"><a href="https://basaibusulsel.org/WikithonResponse:A_Tranquil_Oasis_in_the_Heart_of_the_City:_The_Secret_of_the_Mindful_Village" rel="noopener noreferrer" target="_blank">Source sentence in the published proposal</a></p></div></div>
+<div class="detail" id="s5"><div class="card"><h3 tabindex="-1">Claim 14: Stickers as a shared language</h3><p class="dstatus"><span class="chip b-arg"><svg aria-hidden="true" class="ic" focusable="false" viewbox="0 0 12 12"><path d="M2.6 4.1h6.8M2.6 7.9h4.6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.3"></path></svg>Interpretation</span></p><p class="dsrc" lang="mak">Stiker warna-warni sibawa paseng-paseng céddé' mancaji <mark>basa univérsal</mark> iya ampakkutana atinna tungke' tau ammantang.</p><p class="dsum">Colourful stickers and small signs are described as a universal language that asks how each resident is feeling.</p><p class="reason"><strong>Why this label:</strong> It says what the stickers would do to how people talk to each other. No source or measurement is given.</p><p class="dev"><a href="https://basaibusulsel.org/WikithonResponse:A_Tranquil_Oasis_in_the_Heart_of_the_City:_The_Secret_of_the_Mindful_Village" rel="noopener noreferrer" target="_blank">Source sentence in the published proposal</a></p></div></div>
+<div class="detail" id="s6"><div class="card"><h3 tabindex="-1">Claim 15: Everyone is responsible</h3><p class="dstatus"><span class="chip b-arg"><svg aria-hidden="true" class="ic" focusable="false" viewbox="0 0 12 12"><path d="M2.6 4.1h6.8M2.6 7.9h4.6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.3"></path></svg>Interpretation</span></p><p class="dsrc" lang="mak">Saba' ri akkhérna, kasalamakkang mental iyanaritu <mark>tanggung jawab massama</mark>.</p><p class="dsum">The proposal closes by saying that mental health is a responsibility shared by everyone.</p><p class="reason"><strong>Why this label:</strong> It argues a position about who is responsible for mental health. It reports no measurement, so there is no source to cite.</p><p class="dev"><a href="https://basaibusulsel.org/WikithonResponse:A_Tranquil_Oasis_in_the_Heart_of_the_City:_The_Secret_of_the_Mindful_Village" rel="noopener noreferrer" target="_blank">Source sentence in the published proposal</a></p></div></div>
 </div>
 </div>
 </div>
 </section>
 <section aria-labelledby="register-h" class="s3 screen" id="register">
-<span class="folio">04 / 04</span>
+<span class="folio">04 / 06</span>
 <div class="grid">
 <div class="rail"><span class="num">04</span>register</div>
 <div>
 <h2 id="register-h">The register</h2>
-<p class="register-note"><strong>The register records responses: each entry names what it responds to and what it says.</strong> Two entries are shown. The first is a comment a reader published on the proposal page; it sits in the register because it is the only public response attached to this proposal, and it answers the proposal as a whole. The second was written for this demo to show what an entry against a single claim would look like. Neither is an institutional response, and neither verifies a claim.</p>
+<p class="register-note"><strong>The register records responses: each entry names what it responds to and what it says.</strong> Two entries are shown. The first is a comment a reader published on the proposal page; it sits in the register because it is a public response attached to this proposal, and it answers the proposal as a whole. The second was written for this demo to show what an entry against a single claim would look like. Neither is an institutional response, and neither verifies a claim.</p>
 <table class="ledger">
 <colgroup><col class="c1"/><col class="c2"/><col class="c3"/></colgroup>
 <thead><tr><th scope="col">Entry</th><th scope="col">Applies to</th><th scope="col">What it records</th></tr></thead>
 <tbody>
 <tr><td data-label="entry">Reader comment, published on the proposal page</td><td data-label="applies to">The proposal as a whole</td><td data-label="what it records">A reader says drafting proposals helped them learn how to structure an idea and find new information. <a href="https://basaibubali.org/WikithonResponse:A_Smoke-Free_Future_Starts_Today:_Strengthening_Education_and_Tobacco_Control_in_Indonesia#comment-8792" rel="noopener noreferrer" target="_blank">Read the comment</a>.</td></tr>
-<tr><td data-label="entry">Illustrative entry, written for this demo</td><td data-label="applies to">Claim 2</td><td data-label="what it records">The claim names a source, so an entry here would ask for a link to the report. Written for this demo; not published, and not a response from anyone.</td></tr>
+<tr><td data-label="entry">Illustrative entry, written for this demo</td><td data-label="applies to">Claim 02</td><td data-label="what it records">The claim names a source, so an entry here would ask for a link to the report. Written for this demo; not published, and not a response from anyone.</td></tr>
 </tbody>
 </table>
 <p class="firm">A demonstration on two proposals: not a pilot, not a service, and not evidence that the approach works at scale.</p>
-<footer><p class="fline">Claims were split and labelled by hand. No automated extraction runs on this page.</p>
-<p class="small">Two proposals. Fifteen claims. One ledger. Nothing else is claimed here.</p>
-<p class="small">Made by Septian Panjaya. The source is on <a href="https://github.com/dannytungadi5/ura-ura" rel="noopener noreferrer" target="_blank">GitHub</a>.</p>
-<p class="revision">Demo revision 18 December 2026. Archive counts checked 18 December 2026.</p></footer>
 </div>
 </div>
 </section>
 <aside aria-labelledby="archive-h" class="archive">
+<span class="folio">05 / 06</span>
 <div class="grid">
-<div></div>
+<div class="rail"><span class="num">05</span>archive</div>
 <div>
 <h2 id="archive-h">The archive this is built for</h2>
 <dl class="archive-stats">
@@ -534,8 +537,9 @@
 </div>
 </aside>
 <aside aria-labelledby="method-h" class="method">
+<span class="folio">06 / 06</span>
 <div class="grid">
-<div></div>
+<div class="rail"><span class="num">06</span>method</div>
 <div>
 <div class="method-head">
 <p class="method-tag">Proposed method</p>
@@ -556,6 +560,10 @@
 </div>
 </div>
 </aside>
+<footer><p class="fline">Claims were split and labelled by hand. No automated extraction runs on this page.</p>
+<p class="small">Two proposals. Fifteen claims. One ledger. Nothing else is claimed here.</p>
+<p class="small">Made by Septian Panjaya. The source is on <a href="https://github.com/dannytungadi5/ura-ura" rel="noopener noreferrer" target="_blank">GitHub</a>.</p>
+<p class="revision">Demo revision 18 December 2026. Archive counts checked 18 December 2026.</p></footer>
 </main>
 </div>
 <script>

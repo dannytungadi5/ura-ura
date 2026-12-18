@@ -4,7 +4,7 @@ A source-tracing demo for BASAibu Wiki proposals. **Live: [ura-ura.pages.dev](ht
 
 Ura-ura takes published proposals and shows where each claim in them comes from. It holds two: one from the Bali wiki, in Indonesian and Balinese, and one from the South Sulawesi wiki, in Makassarese and Buginese.
 
-On the first, the page opens on one sentence that exists in Indonesian and in Balinese, both printed in full, each with the figure it carries for the same result: the Indonesian sentence says `15,43%`, the Balinese sentence says `4.3`. Below that, nine claims are traced back to the seven sentences they came from, each with a label, a reason and a link to the published proposal. One card holds the disagreement between the two versions.
+On the first, the page opens on one sentence that exists in Indonesian and in Balinese, each with the figure it carries for the same result: the Indonesian sentence says `15,43%`, the Balinese sentence says `4.3`. Both sentences are printed in full in the disagreement card; the comparison at the top shows only the closing line of each. Below that, nine claims are traced back to the seven sentences they came from, each with a label, a reason and a link to the published proposal. One card holds the disagreement between the two versions.
 
 The second proposal, further down the page, is quoted in its Makassarese and Buginese versions, and its six claims are traced back to their sentences the same way. Its two local-language versions agree with each other and neither gives a figure, so it has no disagreement card; what it does show is a claim that neither version sources.
 
@@ -52,6 +52,8 @@ The Indonesian text of the proposal is nine sentences. Seven of them carry a cla
 
 The claim cards number the seven sentences they use, in order: sentence 1 of 7 is the SKI sentence, and sentence 7 of 7 is the closing recommendation. Every card links back to the published proposal the sentence came from.
 
+Claim numbers run from 1 to 15 across the page: 1 to 9 for this proposal, 10 to 15 for the second one. A claim number points at one claim only, so the register can name one without saying which proposal it belongs to.
+
 ## The second proposal, in Makassarese and Buginese
 
 [A Tranquil Oasis in the Heart of the City: The Secret of the Mindful Village](https://basaibusulsel.org/WikithonResponse:A_Tranquil_Oasis_in_the_Heart_of_the_City:_The_Secret_of_the_Mindful_Village) was published on BASAibu Wiki Sulsel for the mental-health Wikithon, in four versions: Makassarese, Buginese, Indonesian and English. The page quotes the two local-language versions of one sentence side by side, with the vague part marked in both, and then six claims from the Makassarese text, each with the sentence it came from, a label and a reason.
@@ -94,6 +96,7 @@ Sources: [Category:WikithonResponse](https://basaibubali.org/Category:WikithonRe
 
 - `index.html` — the whole demo, including its styles and script.
 - `404.html`, `mark.svg`, `og.png` — not-found page, wordmark and social card.
+- `CHANGELOG.md` — what each release changed.
 
 ## Licence
 
