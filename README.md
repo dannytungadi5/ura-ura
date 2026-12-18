@@ -28,7 +28,7 @@ The second proposal, further down the page, is quoted in its Makassarese and Bug
 
 The first screen holds two versions of one sentence in the same box: the Indonesian text underneath, the Balinese text over it, each covering the other. The vertical line between them is a slider, and it decides how much of each version you see.
 
-- **Where it opens.** The line starts just past the longest Indonesian line, so the Indonesian sentence is readable in full on first load at every width and no word begins hidden. Drag it left to bring the Balinese version in.
+- **Where it opens.** The line starts just past the longest Indonesian line, so the Indonesian text in the box is readable in full on first load at every width and no word begins hidden. The box holds the closing clause of the sentence; both sentences are printed whole in the disagreement card. Drag the line left to bring the Balinese version in.
 - **No word is cut.** The cut follows the word boundaries of both versions line by line, so the line never slices through a word.
 - **Keyboard.** The slider takes focus. Left/Right or Up/Down move it 2%, Home and End jump to either edge.
 - **The figures below the box do not move with it.** `15,43%` is the Indonesian version's figure and `4.3` is the Balinese version's; the box under the sentence says which is which, whichever way the line is dragged.

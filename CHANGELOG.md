@@ -10,7 +10,7 @@
 - The section counters now count six sections: the archive is 05 and the method is 06, and both carry a numbered rail like the rest.
 - Claim numbers run 1 to 15 across the page. The second proposal's claims are 10 to 15, so the register's "Claim 02" can only mean one claim.
 - The register no longer calls the reader comment the only public response attached to the proposal. It says what is known: the comment is a public response attached to it and answers it as a whole.
-- README says where the two full sentences are printed, gives the claim numbering, and lists CHANGELOG.md among the files.
+- README says where the two full sentences are printed, gives the claim numbering, and lists CHANGELOG.md among the files. Its note on the drag comparison now says the box holds the closing clause, so "readable in full" there means the text in the box, not the whole sentence.
 
 ## 1.3.2 — 18 December 2026
 
