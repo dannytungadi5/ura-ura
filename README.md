@@ -7,7 +7,7 @@ Ura-ura takes one published proposal and shows where each claim in it comes from
 ## What this is and is not
 
 - **One proposal.** Everything here comes from [a single BASAibu Wiki proposal](https://basaibubali.org/WikithonResponse:A_Smoke-Free_Future_Starts_Today:_Strengthening_Education_and_Tobacco_Control_in_Indonesia). It is not a sample of the archive.
-- **Hand-made.** The sentence split, the nine claims and every label were written by hand for this one proposal. No automated extraction runs on the page, and nothing here was produced by a model at build time.
+- **Hand-made.** The sentence split, the nine claims and every label were written by hand for this one proposal. No automated extraction runs on the page.
 - **Not a pilot and not a service.** It is a demonstration of a method, not an organisation, a product or an offer. Nobody is running it for anyone.
 - **Not a fact-check.** The page records what the proposal says and whether it names a source. It does not check the sources and does not decide which of the two figures is right.
 
