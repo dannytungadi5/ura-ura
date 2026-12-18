@@ -327,10 +327,25 @@
   }
 
   .revision{font-size:.82rem;color:var(--ink-soft);margin:6px 0 0}
+  /* a claim's evidence link, and the one card the two versions disagree on */
+  .dev{margin:14px 0 0;font-size:.94rem;color:var(--ink-soft)}
+  .dev a{display:inline-flex;align-items:center;min-height:44px;color:var(--green);text-underline-offset:3px}
+  .conflict{margin:28px 0 0;padding:20px;border:1px solid var(--line-strong);border-left:3px solid var(--vermilion);background:var(--paper-card)}
+  .conflict h3{font-size:1.2rem;line-height:1.25;margin:0 0 12px}
+  .conflict p{margin:0 0 8px;font-size:.98rem;line-height:1.55;color:var(--ink-soft)}
+  .conflict p:last-child{margin-bottom:0}
+  .conflict strong{color:var(--ink);font-variant-numeric:tabular-nums}
+  .conflict a{display:inline-flex;align-items:center;min-height:44px;color:var(--green);text-underline-offset:3px}
+  html.js .grip.is-end .knob{transform:translate(-100%,100%)}
+  html.js .grip.is-start .knob{transform:translate(0,100%)}
+  .tiles a[aria-expanded="true"]{background:rgba(166,77,55,.09);border-left-color:var(--vermilion)}
+  .tiles a[aria-expanded="true"] .tnum{color:var(--vermilion)}
+  .detail[data-open="true"]{display:block}
+  body:has(.detail[data-open="true"]) .pick{display:none}
   .dsrc mark,.v mark{text-decoration-style:dotted;text-decoration-color:var(--vermilion)}
   /* letterhead: the wordmark, then one line that says what this is */
   .top{flex-direction:column;align-items:flex-start;gap:6px}
-  .tagline{margin:0;font-size:.98rem;line-height:1.45;color:var(--ink-soft);max-width:52ch}
+  .tagline{margin:0;font-size:.98rem;line-height:1.45;color:var(--ink-soft);max-width:38em}
   .labels .hint{color:var(--label)}
   .small a{display:inline-flex;align-items:center;min-height:44px;color:var(--green);text-underline-offset:3px}
   /* the handle sits under the text so it never covers a figure */
@@ -349,7 +364,7 @@
 <body>
 <div class="wrap">
 <header class="top"><h1 class="wordmark"><img alt="" height="30" src="mark.svg" width="63"/>Ura-ura</h1>
-<p class="tagline">A source-tracing demo for BASAibu Wiki proposals.</p></header>
+<p class="tagline">Ura-ura is a public demo of BASAibu Wiki: pick any claim to see the sentence it came from, what the proposal cites, and where the two versions disagree.</p></header>
 <main>
 <section aria-label="One sentence, two versions" class="s1 screen">
 <span class="folio">01 / 03</span>
@@ -362,7 +377,7 @@
 <div class="layers" id="layers">
 <div class="layer id" lang="id"><span class="tag">Indonesian version</span><p class="v"><span class="pre">…program Tabungan dan Edukasi Rokok (TEKO) berhasil meningkatkan pengetahuan peserta sebesar 23,12% serta memperbaiki sikap mereka terhadap perilaku merokok sebesar </span><mark>15,43%</mark>.</p></div>
 <div class="layer ban" lang="ban"><span class="tag">Balinese version</span><p class="v"><span class="pre">…nanging program Pendidikan lan Tabungan Rokok TEKO prasida nincapang kaweruhan pamilet antuk 23,12 lan nincapang sikapnyane majeng ring ngroko antuk </span><mark>4.3</mark></p></div>
-<div aria-label="Slide the line: Indonesian version on the left, Balinese version on the right" aria-valuemax="100" aria-valuemin="0" aria-valuenow="50" aria-valuetext="50% Indonesian, 50% Balinese" class="grip" id="grip" role="slider" tabindex="0"><span class="knob"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M4 12h16M8.5 7.5L4 12l4.5 4.5m7-9L20 12l-4.5 4.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></span></div>
+<div aria-label="Slide the line: Indonesian version on the left, Balinese version on the right" aria-valuemax="100" aria-valuemin="0" aria-valuenow="100" aria-valuetext="100% Indonesian, 0% Balinese" class="grip" id="grip" role="slider" tabindex="0"><span class="knob"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M4 12h16M8.5 7.5L4 12l4.5 4.5m7-9L20 12l-4.5 4.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></span></div>
 </div>
 </div>
 <p class="attr">Proposal published on <a href="https://basaibubali.org/WikithonResponse:A_Smoke-Free_Future_Starts_Today:_Strengthening_Education_and_Tobacco_Control_in_Indonesia" rel="noopener noreferrer" target="_blank">BASAibu Wiki</a>, copied verbatim; the author’s name has been removed.</p>
@@ -398,18 +413,25 @@
 <li class="d-empty"><a aria-controls="c9" aria-expanded="false" aria-label="Claim 9, Recommendation, recommendation" href="#c9"><span class="ttop"><span class="cstat">Recommendation</span><svg aria-hidden="true" class="ic" focusable="false" viewbox="0 0 12 12"><rect fill="none" height="7" rx=".7" stroke="currentColor" stroke-width="1.3" width="7" x="2.5" y="2.5"></rect></svg></span><span class="tnum">09</span><span class="tphrase">recommendation</span></a></li>
 </ol>
 </div>
+<div class="conflict" id="disagree">
+<p class="method-tag">Disagreement · one sentence</p>
+<h3>The two versions give different figures</h3>
+<p>The Indonesian sentence gives the second figure as <strong>15,43%</strong>. The Balinese sentence gives the same figure as <strong>4.3</strong>, and gives the first figure as <strong>23,12</strong> where the Indonesian sentence gives <strong>23,12%</strong>.</p>
+<p>Both sentences are quoted in full on this page and both are in the published proposal. This demo shows the difference and does not decide which figure is right.</p>
+<p><a href="https://basaibubali.org/WikithonResponse:A_Smoke-Free_Future_Starts_Today:_Strengthening_Education_and_Tobacco_Control_in_Indonesia" rel="noopener noreferrer" target="_blank">Read both versions in the published proposal</a></p>
+</div>
 <ul class="key"><li class="k-quote"><svg aria-hidden="true" class="ic" focusable="false" viewbox="0 0 12 12"><path d="M5.1 3.1H2.4v2.5h1.5c0 .9-.5 1.6-1.4 2.1l.5 1c1.7-.7 2.6-1.9 2.6-3.6V3.1Z" fill="currentColor"></path><path d="M10.1 3.1H7.4v2.5h1.5c0 .9-.5 1.6-1.4 2.1l.5 1c1.7-.7 2.6-1.9 2.6-3.6V3.1Z" fill="currentColor"></path></svg>Cited in proposal</li><li class="k-arg"><svg aria-hidden="true" class="ic" focusable="false" viewbox="0 0 12 12"><path d="M2.6 4.1h6.8M2.6 7.9h4.6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.3"></path></svg>Interpretation</li><li class="k-none"><svg aria-hidden="true" class="ic" focusable="false" viewbox="0 0 12 12"><circle cx="6" cy="6" fill="none" r="3.9" stroke="currentColor" stroke-dasharray="1.7 1.7" stroke-width="1.3"></circle></svg>No citation</li><li class="k-empty"><svg aria-hidden="true" class="ic" focusable="false" viewbox="0 0 12 12"><rect fill="none" height="7" rx=".7" stroke="currentColor" stroke-width="1.3" width="7" x="2.5" y="2.5"></rect></svg>Recommendation</li></ul><p class="key-expl"><strong>Cited in proposal:</strong> the proposal names a source. <strong>Interpretation:</strong> the passage reads or argues, and reports no measurement, so there is no source to cite. <strong>No citation:</strong> the text names no source for a factual claim. <strong>Recommendation:</strong> a proposal for action, not a measured finding.</p>
 <div class="detailwrap">
 <p class="pick">Pick a tile to see the sentence it came from.</p>
-<div class="detail" id="c1"><div class="card"><h3 tabindex="-1">Claim 1: 70 million smokers</h3><p class="dstatus"><span class="chip b-quote"><svg aria-hidden="true" class="ic" focusable="false" viewbox="0 0 12 12"><path d="M5.1 3.1H2.4v2.5h1.5c0 .9-.5 1.6-1.4 2.1l.5 1c1.7-.7 2.6-1.9 2.6-3.6V3.1Z" fill="currentColor"></path><path d="M10.1 3.1H7.4v2.5h1.5c0 .9-.5 1.6-1.4 2.1l.5 1c1.7-.7 2.6-1.9 2.6-3.6V3.1Z" fill="currentColor"></path></svg>Cited in proposal</span></p><p class="dsrc" lang="id">Berdasarkan Survei Kesehatan Indonesia (SKI) 2023, <mark>Indonesia memiliki sekitar 70 juta perokok aktif</mark>, dengan 7,4% di antaranya berasal dari kelompok usia 10-18 tahun.</p><p class="dsum">Indonesia had about 70 million active smokers, per the 2023 Indonesian Health Survey.</p><p class="reason"><strong>Why this label:</strong> The sentence names SKI 2023 for this estimate; it does not link the survey.</p></div></div>
-<div class="detail" id="c2"><div class="card"><h3 tabindex="-1">Claim 2: 7.4 percent</h3><p class="dstatus"><span class="chip b-quote"><svg aria-hidden="true" class="ic" focusable="false" viewbox="0 0 12 12"><path d="M5.1 3.1H2.4v2.5h1.5c0 .9-.5 1.6-1.4 2.1l.5 1c1.7-.7 2.6-1.9 2.6-3.6V3.1Z" fill="currentColor"></path><path d="M10.1 3.1H7.4v2.5h1.5c0 .9-.5 1.6-1.4 2.1l.5 1c1.7-.7 2.6-1.9 2.6-3.6V3.1Z" fill="currentColor"></path></svg>Cited in proposal</span></p><p class="dsrc" lang="id">Berdasarkan Survei Kesehatan Indonesia (SKI) 2023, Indonesia memiliki sekitar 70 juta perokok aktif, <mark>dengan 7,4% di antaranya berasal dari kelompok usia 10-18 tahun</mark>.</p><p class="dsum">7.4%, placed among the 70 million active smokers.</p><p class="reason"><strong>Why this label:</strong> The sentence names SKI 2023 and places 7.4% among the 70 million active smokers. The survey itself is not linked, and this page does not check it.</p></div></div>
-<div class="detail" id="c3"><div class="card"><h3 tabindex="-1">Claim 3: Adolescents at risk</h3><p class="dstatus"><span class="chip b-arg"><svg aria-hidden="true" class="ic" focusable="false" viewbox="0 0 12 12"><path d="M2.6 4.1h6.8M2.6 7.9h4.6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.3"></path></svg>Interpretation</span></p><p class="dsrc" lang="id">Angka tersebut menunjukkan bahwa <mark>remaja masih menjadi kelompok yang rentan terpapar rokok, baik karena pengaruh lingkungan, teman sebaya, maupun mudahnya memperoleh rokok di pasaran</mark>.</p><p class="dsum">Adolescents remain a group vulnerable to exposure, through their surroundings, their peers, and how easily cigarettes can be bought.</p><p class="reason"><strong>Why this label:</strong> The sentence interprets the figure before it: it says what the number suggests about adolescent exposure. It reports no separate measurement, so there is no source to cite.</p></div></div>
-<div class="detail" id="c4"><div class="card"><h3 tabindex="-1">Claim 4: Economic burden</h3><p class="dstatus"><span class="chip b-none"><svg aria-hidden="true" class="ic" focusable="false" viewbox="0 0 12 12"><circle cx="6" cy="6" fill="none" r="3.9" stroke="currentColor" stroke-dasharray="1.7 1.7" stroke-width="1.3"></circle></svg>No citation</span></p><p class="dsrc" lang="id">Kondisi ini tentu tidak hanya mengancam kesehatan generasi muda, tetapi juga <mark>berpotensi meningkatkan beban ekonomi akibat tingginya biaya pengobatan penyakit yang berkaitan dengan konsumsi tembakau</mark>.</p><p class="dsum">Smoking threatens young people's health and may also raise the economic burden, through the cost of treating tobacco-related illness.</p><p class="reason"><strong>Why this label:</strong> The proposal gives no citation for the treatment costs or their economic effect.</p></div></div>
-<div class="detail" id="c5"><div class="card"><h3 tabindex="-1">Claim 5: PP 28/2024</h3><p class="dstatus"><span class="chip b-quote"><svg aria-hidden="true" class="ic" focusable="false" viewbox="0 0 12 12"><path d="M5.1 3.1H2.4v2.5h1.5c0 .9-.5 1.6-1.4 2.1l.5 1c1.7-.7 2.6-1.9 2.6-3.6V3.1Z" fill="currentColor"></path><path d="M10.1 3.1H7.4v2.5h1.5c0 .9-.5 1.6-1.4 2.1l.5 1c1.7-.7 2.6-1.9 2.6-3.6V3.1Z" fill="currentColor"></path></svg>Cited in proposal</span></p><p class="dsrc" lang="id">Sebagai respons terhadap kondisi tersebut, pemerintah menerbitkan PP Nomor 28 Tahun 2024 yang mengatur <mark>larangan penjualan rokok secara batangan, pembatasan promosi dan iklan, serta pelarangan penjualan rokok kepada individu berusia di bawah 21 tahun</mark>.</p><p class="dsum">Government Regulation 28/2024 bans single-stick sales, restricts promotion and advertising, and bans sales to anyone under 21.</p><p class="reason"><strong>Why this label:</strong> The sentence names the regulation. This demo does not check the regulation’s text or enforcement.</p></div></div>
-<div class="detail" id="c6"><div class="card"><h3 tabindex="-1">Claim 6: Enforcement</h3><p class="dstatus"><span class="chip b-arg"><svg aria-hidden="true" class="ic" focusable="false" viewbox="0 0 12 12"><path d="M2.6 4.1h6.8M2.6 7.9h4.6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.3"></path></svg>Interpretation</span></p><p class="dsrc" lang="id">Namun, efektivitas kebijakan tersebut tidak hanya bergantung pada keberadaan aturan, melainkan juga pada <mark>konsistensi pengawasan dan kesadaran masyarakat dalam mematuhinya</mark>.</p><p class="dsum">Whether the regulation works depends not only on the rule existing, but also on enforcement and on public compliance.</p><p class="reason"><strong>Why this label:</strong> The sentence argues a condition for the policy to work. It reports no measurement, so there is no source to cite.</p></div></div>
-<div class="detail" id="c7"><div class="card"><h3 tabindex="-1">Claim 7: Nicotine infographic</h3><p class="dstatus"><span class="chip b-none"><svg aria-hidden="true" class="ic" focusable="false" viewbox="0 0 12 12"><circle cx="6" cy="6" fill="none" r="3.9" stroke="currentColor" stroke-dasharray="1.7 1.7" stroke-width="1.3"></circle></svg>No citation</span></p><p class="dsrc" lang="id"><mark>Media infografik mengenai bahaya nikotin dinilai mampu meningkatkan pemahaman remaja terhadap risiko rokok dan vape</mark>, sedangkan program Tabungan dan Edukasi Rokok (TEKO) berhasil meningkatkan pengetahuan peserta sebesar 23,12% serta memperbaiki sikap mereka terhadap perilaku merokok sebesar 15,43%.</p><p class="dsum">Infographics on the harm of nicotine are judged able to improve how well adolescents understand the risks of smoking and vaping.</p><p class="reason"><strong>Why this label:</strong> The proposal names no study of the infographic’s effects.</p></div></div>
-<div class="detail" id="c8"><div class="card"><h3 tabindex="-1">Claim 8: 23.12 percent</h3><p class="dstatus"><span class="chip b-none"><svg aria-hidden="true" class="ic" focusable="false" viewbox="0 0 12 12"><circle cx="6" cy="6" fill="none" r="3.9" stroke="currentColor" stroke-dasharray="1.7 1.7" stroke-width="1.3"></circle></svg>No citation</span></p><p class="dsrc" lang="id">Media infografik mengenai bahaya nikotin dinilai mampu meningkatkan pemahaman remaja terhadap risiko rokok dan vape, sedangkan <mark>program Tabungan dan Edukasi Rokok (TEKO) berhasil meningkatkan pengetahuan peserta sebesar 23,12% serta memperbaiki sikap mereka terhadap perilaku merokok sebesar 15,43%</mark>.</p><p class="dsum">The TEKO programme raised participants' knowledge by 23.12% and improved their attitude to smoking by 15.43%.</p><p class="reason"><strong>Why this label:</strong> The program is named, but no evaluation is cited for these figures, and the language versions disagree.</p></div></div>
-<div class="detail" id="c9"><div class="card"><h3 tabindex="-1">Claim 9: Recommendation</h3><p class="dstatus"><span class="chip b-empty"><svg aria-hidden="true" class="ic" focusable="false" viewbox="0 0 12 12"><rect fill="none" height="7" rx=".7" stroke="currentColor" stroke-width="1.3" width="7" x="2.5" y="2.5"></rect></svg>Recommendation</span></p><p class="dsrc" lang="id">Oleh karena itu, upaya menekan angka perokok remaja sebaiknya dilakukan melalui <mark>kombinasi kebijakan yang tegas, edukasi yang berkelanjutan, serta keterlibatan keluarga, sekolah, dan masyarakat agar tercipta lingkungan yang mendukung gaya hidup sehat sejak usia dini</mark></p><p class="dsum">The proposal recommends firm policy, ongoing education, and involving families, schools and communities to reduce adolescent smoking and build conditions for healthy habits from an early age.</p><p class="reason"><strong>Why this label:</strong> This is a recommendation, not a measured result.</p></div></div>
+<div class="detail" id="c1"><div class="card"><h3 tabindex="-1">Claim 1: 70 million smokers</h3><p class="dstatus"><span class="chip b-quote"><svg aria-hidden="true" class="ic" focusable="false" viewbox="0 0 12 12"><path d="M5.1 3.1H2.4v2.5h1.5c0 .9-.5 1.6-1.4 2.1l.5 1c1.7-.7 2.6-1.9 2.6-3.6V3.1Z" fill="currentColor"></path><path d="M10.1 3.1H7.4v2.5h1.5c0 .9-.5 1.6-1.4 2.1l.5 1c1.7-.7 2.6-1.9 2.6-3.6V3.1Z" fill="currentColor"></path></svg>Cited in proposal</span></p><p class="dsrc" lang="id">Berdasarkan Survei Kesehatan Indonesia (SKI) 2023, <mark>Indonesia memiliki sekitar 70 juta perokok aktif</mark>, dengan 7,4% di antaranya berasal dari kelompok usia 10-18 tahun.</p><p class="dsum">Indonesia had about 70 million active smokers, per the 2023 Indonesian Health Survey.</p><p class="reason"><strong>Why this label:</strong> The sentence names SKI 2023 for this estimate; it does not link the survey.</p><p class="dev"><a href="https://basaibubali.org/WikithonResponse:A_Smoke-Free_Future_Starts_Today:_Strengthening_Education_and_Tobacco_Control_in_Indonesia" rel="noopener noreferrer" target="_blank">Source sentence 1 of 7 in the published proposal</a></p></div></div>
+<div class="detail" id="c2"><div class="card"><h3 tabindex="-1">Claim 2: 7.4 percent</h3><p class="dstatus"><span class="chip b-quote"><svg aria-hidden="true" class="ic" focusable="false" viewbox="0 0 12 12"><path d="M5.1 3.1H2.4v2.5h1.5c0 .9-.5 1.6-1.4 2.1l.5 1c1.7-.7 2.6-1.9 2.6-3.6V3.1Z" fill="currentColor"></path><path d="M10.1 3.1H7.4v2.5h1.5c0 .9-.5 1.6-1.4 2.1l.5 1c1.7-.7 2.6-1.9 2.6-3.6V3.1Z" fill="currentColor"></path></svg>Cited in proposal</span></p><p class="dsrc" lang="id">Berdasarkan Survei Kesehatan Indonesia (SKI) 2023, Indonesia memiliki sekitar 70 juta perokok aktif, <mark>dengan 7,4% di antaranya berasal dari kelompok usia 10-18 tahun</mark>.</p><p class="dsum">7.4%, placed among the 70 million active smokers.</p><p class="reason"><strong>Why this label:</strong> The sentence names SKI 2023 and places 7.4% among the 70 million active smokers. The survey itself is not linked, and this page does not check it.</p><p class="dev"><a href="https://basaibubali.org/WikithonResponse:A_Smoke-Free_Future_Starts_Today:_Strengthening_Education_and_Tobacco_Control_in_Indonesia" rel="noopener noreferrer" target="_blank">Source sentence 1 of 7 in the published proposal</a></p></div></div>
+<div class="detail" id="c3"><div class="card"><h3 tabindex="-1">Claim 3: Adolescents at risk</h3><p class="dstatus"><span class="chip b-arg"><svg aria-hidden="true" class="ic" focusable="false" viewbox="0 0 12 12"><path d="M2.6 4.1h6.8M2.6 7.9h4.6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.3"></path></svg>Interpretation</span></p><p class="dsrc" lang="id">Angka tersebut menunjukkan bahwa <mark>remaja masih menjadi kelompok yang rentan terpapar rokok, baik karena pengaruh lingkungan, teman sebaya, maupun mudahnya memperoleh rokok di pasaran</mark>.</p><p class="dsum">Adolescents remain a group vulnerable to exposure, through their surroundings, their peers, and how easily cigarettes can be bought.</p><p class="reason"><strong>Why this label:</strong> The sentence interprets the figure before it: it says what the number suggests about adolescent exposure. It reports no separate measurement, so there is no source to cite.</p><p class="dev"><a href="https://basaibubali.org/WikithonResponse:A_Smoke-Free_Future_Starts_Today:_Strengthening_Education_and_Tobacco_Control_in_Indonesia" rel="noopener noreferrer" target="_blank">Source sentence 2 of 7 in the published proposal</a></p></div></div>
+<div class="detail" id="c4"><div class="card"><h3 tabindex="-1">Claim 4: Economic burden</h3><p class="dstatus"><span class="chip b-none"><svg aria-hidden="true" class="ic" focusable="false" viewbox="0 0 12 12"><circle cx="6" cy="6" fill="none" r="3.9" stroke="currentColor" stroke-dasharray="1.7 1.7" stroke-width="1.3"></circle></svg>No citation</span></p><p class="dsrc" lang="id">Kondisi ini tentu tidak hanya mengancam kesehatan generasi muda, tetapi juga <mark>berpotensi meningkatkan beban ekonomi akibat tingginya biaya pengobatan penyakit yang berkaitan dengan konsumsi tembakau</mark>.</p><p class="dsum">Smoking threatens young people's health and may also raise the economic burden, through the cost of treating tobacco-related illness.</p><p class="reason"><strong>Why this label:</strong> The proposal gives no citation for the treatment costs or their economic effect.</p><p class="dev"><a href="https://basaibubali.org/WikithonResponse:A_Smoke-Free_Future_Starts_Today:_Strengthening_Education_and_Tobacco_Control_in_Indonesia" rel="noopener noreferrer" target="_blank">Source sentence 3 of 7 in the published proposal</a></p></div></div>
+<div class="detail" id="c5"><div class="card"><h3 tabindex="-1">Claim 5: PP 28/2024</h3><p class="dstatus"><span class="chip b-quote"><svg aria-hidden="true" class="ic" focusable="false" viewbox="0 0 12 12"><path d="M5.1 3.1H2.4v2.5h1.5c0 .9-.5 1.6-1.4 2.1l.5 1c1.7-.7 2.6-1.9 2.6-3.6V3.1Z" fill="currentColor"></path><path d="M10.1 3.1H7.4v2.5h1.5c0 .9-.5 1.6-1.4 2.1l.5 1c1.7-.7 2.6-1.9 2.6-3.6V3.1Z" fill="currentColor"></path></svg>Cited in proposal</span></p><p class="dsrc" lang="id">Sebagai respons terhadap kondisi tersebut, pemerintah menerbitkan PP Nomor 28 Tahun 2024 yang mengatur <mark>larangan penjualan rokok secara batangan, pembatasan promosi dan iklan, serta pelarangan penjualan rokok kepada individu berusia di bawah 21 tahun</mark>.</p><p class="dsum">The proposal says Government Regulation 28/2024 bans single-stick sales, restricts promotion and advertising, and bans sales to anyone under 21. The regulation's own text is not checked here.</p><p class="reason"><strong>Why this label:</strong> The sentence names the regulation. This demo does not check the regulation’s text or enforcement.</p><p class="dev"><a href="https://basaibubali.org/WikithonResponse:A_Smoke-Free_Future_Starts_Today:_Strengthening_Education_and_Tobacco_Control_in_Indonesia" rel="noopener noreferrer" target="_blank">Source sentence 4 of 7 in the published proposal</a></p></div></div>
+<div class="detail" id="c6"><div class="card"><h3 tabindex="-1">Claim 6: Enforcement</h3><p class="dstatus"><span class="chip b-arg"><svg aria-hidden="true" class="ic" focusable="false" viewbox="0 0 12 12"><path d="M2.6 4.1h6.8M2.6 7.9h4.6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.3"></path></svg>Interpretation</span></p><p class="dsrc" lang="id">Namun, efektivitas kebijakan tersebut tidak hanya bergantung pada keberadaan aturan, melainkan juga pada <mark>konsistensi pengawasan dan kesadaran masyarakat dalam mematuhinya</mark>.</p><p class="dsum">Whether the regulation works depends not only on the rule existing, but also on enforcement and on public compliance.</p><p class="reason"><strong>Why this label:</strong> The sentence argues a condition for the policy to work. It reports no measurement, so there is no source to cite.</p><p class="dev"><a href="https://basaibubali.org/WikithonResponse:A_Smoke-Free_Future_Starts_Today:_Strengthening_Education_and_Tobacco_Control_in_Indonesia" rel="noopener noreferrer" target="_blank">Source sentence 5 of 7 in the published proposal</a></p></div></div>
+<div class="detail" id="c7"><div class="card"><h3 tabindex="-1">Claim 7: Nicotine infographic</h3><p class="dstatus"><span class="chip b-none"><svg aria-hidden="true" class="ic" focusable="false" viewbox="0 0 12 12"><circle cx="6" cy="6" fill="none" r="3.9" stroke="currentColor" stroke-dasharray="1.7 1.7" stroke-width="1.3"></circle></svg>No citation</span></p><p class="dsrc" lang="id"><mark>Media infografik mengenai bahaya nikotin dinilai mampu meningkatkan pemahaman remaja terhadap risiko rokok dan vape</mark>, sedangkan program Tabungan dan Edukasi Rokok (TEKO) berhasil meningkatkan pengetahuan peserta sebesar 23,12% serta memperbaiki sikap mereka terhadap perilaku merokok sebesar 15,43%.</p><p class="dsum">Infographics on the harm of nicotine are judged able to improve how well adolescents understand the risks of smoking and vaping.</p><p class="reason"><strong>Why this label:</strong> The proposal names no study of the infographic’s effects.</p><p class="dev"><a href="https://basaibubali.org/WikithonResponse:A_Smoke-Free_Future_Starts_Today:_Strengthening_Education_and_Tobacco_Control_in_Indonesia" rel="noopener noreferrer" target="_blank">Source sentence 6 of 7 in the published proposal</a></p></div></div>
+<div class="detail" id="c8"><div class="card"><h3 tabindex="-1">Claim 8: 23.12 percent</h3><p class="dstatus"><span class="chip b-none"><svg aria-hidden="true" class="ic" focusable="false" viewbox="0 0 12 12"><circle cx="6" cy="6" fill="none" r="3.9" stroke="currentColor" stroke-dasharray="1.7 1.7" stroke-width="1.3"></circle></svg>No citation</span></p><p class="dsrc" lang="id">Media infografik mengenai bahaya nikotin dinilai mampu meningkatkan pemahaman remaja terhadap risiko rokok dan vape, sedangkan <mark>program Tabungan dan Edukasi Rokok (TEKO) berhasil meningkatkan pengetahuan peserta sebesar 23,12% serta memperbaiki sikap mereka terhadap perilaku merokok sebesar 15,43%</mark>.</p><p class="dsum">The TEKO programme raised participants' knowledge by 23.12% and improved their attitude to smoking by 15.43%.</p><p class="reason"><strong>Why this label:</strong> The program is named, but no evaluation is cited for these figures, and the language versions disagree.</p><p class="dev"><a href="https://basaibubali.org/WikithonResponse:A_Smoke-Free_Future_Starts_Today:_Strengthening_Education_and_Tobacco_Control_in_Indonesia" rel="noopener noreferrer" target="_blank">Source sentence 6 of 7 in the published proposal</a></p></div></div>
+<div class="detail" id="c9"><div class="card"><h3 tabindex="-1">Claim 9: Recommendation</h3><p class="dstatus"><span class="chip b-empty"><svg aria-hidden="true" class="ic" focusable="false" viewbox="0 0 12 12"><rect fill="none" height="7" rx=".7" stroke="currentColor" stroke-width="1.3" width="7" x="2.5" y="2.5"></rect></svg>Recommendation</span></p><p class="dsrc" lang="id">Oleh karena itu, upaya menekan angka perokok remaja sebaiknya dilakukan melalui <mark>kombinasi kebijakan yang tegas, edukasi yang berkelanjutan, serta keterlibatan keluarga, sekolah, dan masyarakat agar tercipta lingkungan yang mendukung gaya hidup sehat sejak usia dini</mark></p><p class="dsum">The proposal recommends firm policy, ongoing education, and involving families, schools and communities to reduce adolescent smoking and build conditions for healthy habits from an early age.</p><p class="reason"><strong>Why this label:</strong> This is a recommendation, not a measured result.</p><p class="dev"><a href="https://basaibubali.org/WikithonResponse:A_Smoke-Free_Future_Starts_Today:_Strengthening_Education_and_Tobacco_Control_in_Indonesia" rel="noopener noreferrer" target="_blank">Source sentence 7 of 7 in the published proposal</a></p></div></div>
 </div>
 <div aria-labelledby="example-h" class="example">
 <p class="method-tag">Worked example · Claim 2</p><h3 id="example-h">Where does 7.4% come from?</h3>
@@ -425,14 +447,14 @@
 <div class="grid">
 <div class="rail"><span class="num">03</span>register</div>
 <div>
-<h2 id="register-h">The register: a comment and an example</h2>
-<p class="register-note"><strong>One published reader comment and one illustrative entry.</strong> Neither is an institutional response or a verification of the claims.</p>
+<h2 id="register-h">The register</h2>
+<p class="register-note"><strong>The register records responses: each entry names what it responds to and what it says.</strong> Two entries are shown. The first is a comment a reader published on the proposal page; it sits in the register because it is the only public response attached to this proposal, and it answers the proposal as a whole. The second was written for this demo to show what an entry against a single claim would look like. Neither is an institutional response, and neither verifies a claim.</p>
 <table class="ledger">
 <colgroup><col class="c1"/><col class="c2"/><col class="c3"/></colgroup>
 <thead><tr><th scope="col">Entry</th><th scope="col">Applies to</th><th scope="col">What it records</th></tr></thead>
 <tbody>
-<tr><td data-label="entry">Published reader comment</td><td data-label="applies to">Proposal</td><td data-label="what it records">A reader says drafting proposals helped them learn how to structure an idea and find new information. <a href="https://basaibubali.org/WikithonResponse:A_Smoke-Free_Future_Starts_Today:_Strengthening_Education_and_Tobacco_Control_in_Indonesia#comment-8792" rel="noopener noreferrer" target="_blank">Read the comment</a>.</td></tr>
-<tr><td data-label="entry">Hypothetical review entry</td><td data-label="applies to">Claim 2</td><td data-label="what it records">Citation named; ask for a link to the report. Example only.</td></tr>
+<tr><td data-label="entry">Reader comment, published on the proposal page</td><td data-label="applies to">The proposal as a whole</td><td data-label="what it records">A reader says drafting proposals helped them learn how to structure an idea and find new information. <a href="https://basaibubali.org/WikithonResponse:A_Smoke-Free_Future_Starts_Today:_Strengthening_Education_and_Tobacco_Control_in_Indonesia#comment-8792" rel="noopener noreferrer" target="_blank">Read the comment</a>.</td></tr>
+<tr><td data-label="entry">Illustrative entry, written for this demo</td><td data-label="applies to">Claim 2</td><td data-label="what it records">The claim names a source, so an entry here would ask for a link to the report. Written for this demo; not published, and not a response from anyone.</td></tr>
 </tbody>
 </table>
 <p class="firm">A demonstration on one proposal: not a pilot, not a service, and not evidence that the approach works at scale.</p>
@@ -500,7 +522,7 @@
   if (!a || !b) return;
 
   var narrow = window.matchMedia('(width < 640px)');
-  var x=50, dragging=null, words={id:null,ban:null};
+  var x=100, dragging=null, words={id:null,ban:null}, touched=false;
   function align(){
     var pa=a.querySelector('.pre'), pb=b.querySelector('.pre');
     pa.style.minHeight=''; pb.style.minHeight='';
@@ -509,8 +531,8 @@
     pa.style.minHeight=h+'px';pb.style.minHeight=h+'px';
   }
   buildWords();
-  align(); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){buildWords();set(x);});
-  window.addEventListener('resize',function(){buildWords();set(x);});
+  align(); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){buildWords();if(!touched)set(fitStart());else set(x);});
+  window.addEventListener('resize',function(){buildWords();if(!touched)set(fitStart());else set(x);});
 
   /* the edge stops at a word boundary on every line, so no word is cut in half */
   function buildWords(){
@@ -574,6 +596,15 @@
     a.style.clipPath=cutPath('id',px,w,h);
     b.style.clipPath=cutPath('ban',px,w,h);
   }
+  /* the line opens just past the longest Indonesian line, so no word starts hidden */
+  function fitStart(){
+    var lines=words.id, w=stage.getBoundingClientRect().width;
+    if(!lines||!lines.length||!w) return 100;
+    var max=0;
+    lines.forEach(function(L){L.words.forEach(function(q){if(q.r>max)max=q.r;});});
+    if(!max) return 100;
+    return Math.min(100,Math.ceil(max/w*100));
+  }
   function set(v){
     x=Math.max(0,Math.min(100,v));
     var left=Math.round(x);
@@ -581,13 +612,15 @@
     grip.style.left=x+'%';
     grip.setAttribute('aria-valuenow',left);
     grip.setAttribute('aria-valuetext',left+'% Indonesian, '+(100-left)+'% Balinese');
+    grip.classList.toggle('is-end',x>=93);
+    grip.classList.toggle('is-start',x<=7);
     applyCut();
   }
-  set(50);
+  set(fitStart());
   function fromEvent(ev){var r=stage.getBoundingClientRect();set((ev.clientX-r.left)/r.width*100);}
   function begin(ev){
     if(narrow.matches || !ev.isPrimary || ev.button!==0) return;
-    dragging=ev.pointerId; grip.setPointerCapture(ev.pointerId);
+    touched=true; dragging=ev.pointerId; grip.setPointerCapture(ev.pointerId);
     grip.focus({preventScroll:true}); fromEvent(ev); ev.preventDefault();
   }
   grip.addEventListener('pointerdown',begin);
@@ -603,6 +636,7 @@
     tap=null;
   });
   grip.addEventListener('keydown',function(ev){
+    touched=true;
     switch(ev.key){
       case 'ArrowLeft':case 'ArrowDown':set(x-2);break;
       case 'ArrowRight':case 'ArrowUp':set(x+2);break;
@@ -618,29 +652,34 @@
     window.addEventListener('hashchange',function(){link.focus({preventScroll:true});},{once:true});
     location.hash='claims';
   }
-  function updateClaims(focus){
+  /* a tile and its panel are one state: both open or both closed, on every path —
+     first load, a hash typed in the address bar, Back/Forward, a restored page, Escape */
+  function syncClaims(focus){
     var current=location.hash;
     claimLinks.forEach(function(link){
-      var active=link.hash===current;
-      if(active)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');
+      var panel=document.getElementById(link.getAttribute('aria-controls'));
+      var active=current.length>1&&link.hash===current;
       link.setAttribute('aria-expanded',active?'true':'false');
-      if(active&&focus){
-        var panel=document.getElementById(link.getAttribute('aria-controls'));
-        if(panel)panel.querySelector('h3').focus({preventScroll:true});
+      if(active)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');
+      if(panel){
+        if(active)panel.setAttribute('data-open','true');else panel.removeAttribute('data-open');
       }
+      if(active&&focus&&panel){var t=panel.querySelector('h3');if(t)t.focus({preventScroll:true});}
     });
   }
   claimLinks.forEach(function(link){link.addEventListener('click',function(ev){
     if(ev.metaKey||ev.ctrlKey||ev.altKey||ev.shiftKey) return;
     if(link.hash===location.hash){ev.preventDefault();clearClaim(link);}
   });});
-  window.addEventListener('hashchange',function(){updateClaims(true);});
+  window.addEventListener('hashchange',function(){syncClaims(true);});
+  window.addEventListener('popstate',function(){syncClaims(false);});
+  window.addEventListener('pageshow',function(){syncClaims(false);});
   document.addEventListener('keydown',function(ev){
     if(ev.key!=='Escape')return;
     var link=claimLinks.find(function(a){return a.hash===location.hash;});
     if(link){ev.preventDefault();clearClaim(link);}
   });
-  updateClaims(false);
+  syncClaims(false);
 
   // each screen rises once when it comes into view
   if ('IntersectionObserver' in window) {
