@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.3.0 — 18 December 2026
+
+- Second proposal added: "A Tranquil Oasis in the Heart of the City: The Secret of the Mindful Village", published on BASAibu Wiki Sulsel for the mental-health Wikithon. Its Makassarese and Buginese versions are quoted in full for one sentence, with the vague part marked in both, and six claims are traced back to the sentences they came from, each with a label and a reason.
+- The second proposal gets no disagreement card, because neither local-language version gives a figure. The page says so instead of inventing a difference.
+- The page now states that the second proposal names no source anywhere, so none of its claims carries the "Cited in proposal" label.
+- Header, page description and README now describe two proposals rather than one; the register and the archive sections are unchanged.
+- Nothing on the page claims that a source was checked, a regulation verified or an impact measured, for either proposal.
+
 ## 1.2.0 — 18 December 2026
 
 - Archive counts now cover the four BASAibu wikis instead of the Bali wiki alone: 12,454 proposals (Bali 3,879, South Sulawesi 3,446, South and East Kalimantan 3,400, West Nusa Tenggara 1,729), 20 policy briefs, four local languages plus Indonesian and English, and Wikithons since 2021. The earlier figures (3,884 pages, 8 cycle pages, 3 instruction languages, 5 brief topics) described the Bali wiki only and did not match the four-wiki archive.

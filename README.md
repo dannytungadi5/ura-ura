@@ -2,12 +2,16 @@
 
 A source-tracing demo for BASAibu Wiki proposals. **Live: [ura-ura.pages.dev](https://ura-ura.pages.dev/)**
 
-Ura-ura takes one published proposal and shows where each claim in it comes from. The page opens on one sentence that exists in Indonesian and in Balinese, both printed in full, each with the figure it carries for the same result: the Indonesian sentence says `15,43%`, the Balinese sentence says `4.3`. Below that, nine claims are traced back to the seven sentences they came from, each with a label, a reason and a link to the published proposal. One card holds the disagreement between the two versions.
+Ura-ura takes published proposals and shows where each claim in them comes from. It holds two: one from the Bali wiki, in Indonesian and Balinese, and one from the South Sulawesi wiki, in Makassarese and Buginese.
+
+On the first, the page opens on one sentence that exists in Indonesian and in Balinese, both printed in full, each with the figure it carries for the same result: the Indonesian sentence says `15,43%`, the Balinese sentence says `4.3`. Below that, nine claims are traced back to the seven sentences they came from, each with a label, a reason and a link to the published proposal. One card holds the disagreement between the two versions.
+
+The second proposal, further down the page, is quoted in its Makassarese and Buginese versions, and its six claims are traced back to their sentences the same way. Its two local-language versions agree with each other and neither gives a figure, so it has no disagreement card; what it does show is a claim that neither version sources.
 
 ## What this is and is not
 
-- **One proposal.** Everything here comes from [a single BASAibu Wiki proposal](https://basaibubali.org/WikithonResponse:A_Smoke-Free_Future_Starts_Today:_Strengthening_Education_and_Tobacco_Control_in_Indonesia). It is not a sample of the archive.
-- **Hand-made.** The sentence split, the nine claims and every label were written by hand for this one proposal. No automated extraction runs on the page.
+- **Two proposals, not a sample.** The first comes from [a BASAibu Wiki Bali proposal](https://basaibubali.org/WikithonResponse:A_Smoke-Free_Future_Starts_Today:_Strengthening_Education_and_Tobacco_Control_in_Indonesia), the second from [a BASAibu Wiki Sulsel proposal](https://basaibusulsel.org/WikithonResponse:A_Tranquil_Oasis_in_the_Heart_of_the_City:_The_Secret_of_the_Mindful_Village). They are not a sample of the archive.
+- **Hand-made.** The sentence split, the fifteen claims and every label were written by hand for these two proposals. No automated extraction runs on the page.
 - **Not a pilot and not a service.** It is a demonstration of a method, not an organisation, a product or an offer. Nobody is running it for anyone.
 - **Not a fact-check.** The page records what the proposal says and whether it names a source. It does not check the sources and does not decide which of the two figures is right.
 
@@ -47,6 +51,14 @@ The Indonesian text of the proposal is nine sentences. Seven of them carry a cla
 | 9 | Oleh karena itu, upaya menekan angka perokok remaja… | 9 |
 
 The claim cards number the seven sentences they use, in order: sentence 1 of 7 is the SKI sentence, and sentence 7 of 7 is the closing recommendation. Every card links back to the published proposal the sentence came from.
+
+## The second proposal, in Makassarese and Buginese
+
+[A Tranquil Oasis in the Heart of the City: The Secret of the Mindful Village](https://basaibusulsel.org/WikithonResponse:A_Tranquil_Oasis_in_the_Heart_of_the_City:_The_Secret_of_the_Mindful_Village) was published on BASAibu Wiki Sulsel for the mental-health Wikithon, in four versions: Makassarese, Buginese, Indonesian and English. The page quotes the two local-language versions of one sentence side by side, with the vague part marked in both, and then six claims from the Makassarese text, each with the sentence it came from, a label and a reason.
+
+- **No disagreement card.** Neither local-language version gives a figure, so there is nothing for the two versions to disagree about. The page says that rather than inventing a difference.
+- **No cited claim.** The proposal names no source anywhere in its text, so none of its claims carries the "Cited in proposal" label. The page states this as a finding about the proposal.
+- **Same method.** The claims are split the same way as the first proposal's: each is a phrase that could be checked on its own, tied to the sentence it came from.
 
 ## Method
 

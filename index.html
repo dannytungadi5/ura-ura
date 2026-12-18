@@ -5,7 +5,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Ura-ura | one sentence, two versions, two figures</title>
-<meta content="The same sentence from a published proposal, in Indonesian and in Balinese, each with the figure it carries for the same result: 15,43% and 4.3. Nine claims traced to seven source sentences." name="description"/>
+<meta content="Two published proposals from BASAibu Wiki: one in Indonesian and Balinese, one in Makassarese and Buginese. Every claim traced back to the sentence it came from, including the sentence where the two versions disagree." name="description"/>
 <meta content="#F5E6D6" name="theme-color"/>
 <meta content="website" property="og:type"/>
 <meta content="Ura-ura" property="og:site_name"/>
@@ -183,6 +183,11 @@
   .dsrc{font-family:var(--serif);font-size:1.15rem;line-height:1.6;margin:16px 0 0;max-width:62ch}
   .dsum{font-size:1.06rem;line-height:1.55;color:var(--ink-soft);margin:12px 0 0;max-width:52ch}
 
+  .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;margin:28px 0 0}
+  .pair .tag{display:block;font-family:var(--sans);font-size:.82rem;font-weight:600;letter-spacing:.12em;
+    text-transform:lowercase;color:var(--label);margin:0 0 6px}
+  .pair .dsrc{margin:0;max-width:44ch}
+  @media(max-width:640px){.pair{grid-template-columns:minmax(0,1fr);gap:26px}}
   /* ---------- screen three: the register ---------- */
   table.ledger{width:100%;border-collapse:collapse;font-size:1rem;table-layout:fixed;
     border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
@@ -364,10 +369,10 @@
 <body>
 <div class="wrap">
 <header class="top"><h1 class="wordmark"><img alt="" height="30" src="mark.svg" width="63"/>Ura-ura</h1>
-<p class="tagline">Ura-ura is a public demo of BASAibu Wiki: pick any claim to see the sentence it came from, what the proposal cites, and where the two versions disagree.</p></header>
+<p class="tagline">Ura-ura is a public demo of BASAibu Wiki: two published proposals, in Balinese, Makassarese and Buginese, where every claim can be followed back to the sentence it came from.</p></header>
 <main>
 <section aria-label="One sentence, two versions" class="s1 screen">
-<span class="folio">01 / 03</span>
+<span class="folio">01 / 04</span>
 <div class="grid">
 <div class="rail"><span class="num">01</span>sentence</div>
 <div>
@@ -395,7 +400,7 @@
 </div>
 </section>
 <section aria-labelledby="claims-h" class="s2 screen" id="claims">
-<span class="folio">02 / 03</span>
+<span class="folio">02 / 04</span>
 <div class="grid">
 <div class="rail"><span class="num">02</span>claims</div>
 <div>
@@ -442,10 +447,49 @@
 </div>
 </div>
 </section>
-<section aria-labelledby="register-h" class="s3 screen" id="register">
-<span class="folio">03 / 03</span>
+<section aria-labelledby="sulsel-h" class="s2 screen" id="sulsel">
+<span class="folio">03 / 04</span>
 <div class="grid">
-<div class="rail"><span class="num">03</span>register</div>
+<div class="rail"><span class="num">03</span>second proposal</div>
+<div>
+<h2 id="sulsel-h">A second proposal, in Makassarese and Buginese</h2>
+<p class="register-note">A second published proposal, from BASAibu Wiki Sulsel, written for the mental-health Wikithon. It is published there in four versions; the two local-language versions are quoted below, and its six claims are split and labelled the same way as the first proposal's.</p>
+<div class="pair">
+<div class="paircol"><span class="tag">Makassarese version</span><p class="dsrc" lang="mak">Iyanaé Desa Mindful, séddi konsep iya le'ba' nipaké ri <mark>pira-pira negara maju</mark>, sibawa ammaiki ambéré inspirasi Indonesia.</p></div>
+<div class="paircol"><span class="tag">Buginese version</span><p class="dsrc" lang="bug">Iyanaé Desa Mindful, séuwa konsép iya pura ripaké ri <mark>pira-pira negara maju</mark>, sibawa makkutana mabbéré inspirasi Indonesia.</p></div>
+</div>
+<p class="attr">Proposal published on <a href="https://basaibusulsel.org/WikithonResponse:A_Tranquil_Oasis_in_the_Heart_of_the_City:_The_Secret_of_the_Mindful_Village" rel="noopener noreferrer" target="_blank">BASAibu Wiki Sulsel</a>, copied verbatim; the author&#8217;s name has been removed.</p>
+<div class="evidence">
+<p class="evidence-label">The two versions agree here</p>
+<p class="evidence-note">Both versions say the idea has already been used in <q>several developed countries</q>. Neither names a country, a city or a source, and this page does not add one. Neither local-language version gives a figure, so this proposal has no figure disagreement to show.</p>
+</div>
+<div class="sheet">
+<ol class="tiles">
+<li class="d-empty"><a aria-controls="s1" aria-expanded="false" aria-label="Claim 01, Recommendation, Desa Mindful" href="#s1"><span class="ttop"><span class="cstat">Recommendation</span><svg aria-hidden="true" class="ic" focusable="false" viewbox="0 0 12 12"><rect fill="none" height="7" rx=".7" stroke="currentColor" stroke-width="1.3" width="7" x="2.5" y="2.5"></rect></svg></span><span class="tnum">01</span><span class="tphrase">Desa Mindful</span></a></li>
+<li class="d-none"><a aria-controls="s2" aria-expanded="false" aria-label="Claim 02, No citation, several developed countries" href="#s2"><span class="ttop"><span class="cstat">No citation</span><svg aria-hidden="true" class="ic" focusable="false" viewbox="0 0 12 12"><circle cx="6" cy="6" fill="none" r="3.9" stroke="currentColor" stroke-dasharray="1.7 1.7" stroke-width="1.3"></circle></svg></span><span class="tnum">02</span><span class="tphrase">several developed countries</span></a></li>
+<li class="d-arg"><a aria-controls="s3" aria-expanded="false" aria-label="Claim 03, Interpretation, fits gotong royong" href="#s3"><span class="ttop"><span class="cstat">Interpretation</span><svg aria-hidden="true" class="ic" focusable="false" viewbox="0 0 12 12"><path d="M2.6 4.1h6.8M2.6 7.9h4.6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.3"></path></svg></span><span class="tnum">03</span><span class="tphrase">fits gotong royong</span></a></li>
+<li class="d-empty"><a aria-controls="s4" aria-expanded="false" aria-label="Claim 04, Recommendation, an hour with phones off" href="#s4"><span class="ttop"><span class="cstat">Recommendation</span><svg aria-hidden="true" class="ic" focusable="false" viewbox="0 0 12 12"><rect fill="none" height="7" rx=".7" stroke="currentColor" stroke-width="1.3" width="7" x="2.5" y="2.5"></rect></svg></span><span class="tnum">04</span><span class="tphrase">an hour with phones off</span></a></li>
+<li class="d-arg"><a aria-controls="s5" aria-expanded="false" aria-label="Claim 05, Interpretation, stickers as a language" href="#s5"><span class="ttop"><span class="cstat">Interpretation</span><svg aria-hidden="true" class="ic" focusable="false" viewbox="0 0 12 12"><path d="M2.6 4.1h6.8M2.6 7.9h4.6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.3"></path></svg></span><span class="tnum">05</span><span class="tphrase">stickers as a language</span></a></li>
+<li class="d-arg"><a aria-controls="s6" aria-expanded="false" aria-label="Claim 06, Interpretation, a shared responsibility" href="#s6"><span class="ttop"><span class="cstat">Interpretation</span><svg aria-hidden="true" class="ic" focusable="false" viewbox="0 0 12 12"><path d="M2.6 4.1h6.8M2.6 7.9h4.6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.3"></path></svg></span><span class="tnum">06</span><span class="tphrase">a shared responsibility</span></a></li>
+</ol>
+</div>
+<p class="register-note"><strong>This proposal names no source anywhere in its text,</strong> so none of its claims carries the <q>Cited in proposal</q> label. That is a finding about the proposal, not about the idea in it.</p>
+<div class="detailwrap">
+<p class="pick">Pick a tile to see the sentence it came from.</p>
+<div class="detail" id="s1"><div class="card"><h3 tabindex="-1">Claim 01: A village built around mental calm</h3><p class="dstatus"><span class="chip b-empty"><svg aria-hidden="true" class="ic" focusable="false" viewbox="0 0 12 12"><rect fill="none" height="7" rx=".7" stroke="currentColor" stroke-width="1.3" width="7" x="2.5" y="2.5"></rect></svg>Recommendation</span></p><p class="dsrc" lang="mak">Iyyaé kampong, nakiasseng "Desa Mindful," <mark>nipare' untu' ammemperaki kasalamakkang mentalna tungke' tau ammantang</mark>.</p><p class="dsum">The proposal puts forward a village designed around mental calm for the people who live in it.</p><p class="reason"><strong>Why this label:</strong> It proposes a design and its purpose. It reports no measurement, so there is nothing to cite.</p><p class="dev"><a href="https://basaibusulsel.org/WikithonResponse:A_Tranquil_Oasis_in_the_Heart_of_the_City:_The_Secret_of_the_Mindful_Village" rel="noopener noreferrer" target="_blank">Source sentence in the published proposal</a></p></div></div>
+<div class="detail" id="s2"><div class="card"><h3 tabindex="-1">Claim 02: Already used in several developed countries</h3><p class="dstatus"><span class="chip b-none"><svg aria-hidden="true" class="ic" focusable="false" viewbox="0 0 12 12"><circle cx="6" cy="6" fill="none" r="3.9" stroke="currentColor" stroke-dasharray="1.7 1.7" stroke-width="1.3"></circle></svg>No citation</span></p><p class="dsrc" lang="mak">Iyanaé Desa Mindful, séddi konsep iya le'ba' nipaké ri <mark>pira-pira negara maju</mark>, sibawa ammaiki ambéré inspirasi Indonesia.</p><p class="dsum">The proposal says the idea has already been used in several developed countries.</p><p class="reason"><strong>Why this label:</strong> No country and no source is named for the claim, and this page does not add one.</p><p class="dev"><a href="https://basaibusulsel.org/WikithonResponse:A_Tranquil_Oasis_in_the_Heart_of_the_City:_The_Secret_of_the_Mindful_Village" rel="noopener noreferrer" target="_blank">Source sentence in the published proposal</a></p></div></div>
+<div class="detail" id="s3"><div class="card"><h3 tabindex="-1">Claim 03: Mindfulness fits local practice</h3><p class="dstatus"><span class="chip b-arg"><svg aria-hidden="true" class="ic" focusable="false" viewbox="0 0 12 12"><path d="M2.6 4.1h6.8M2.6 7.9h4.6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.3"></path></svg>Interpretation</span></p><p class="dsrc" lang="mak">Sibawa ampaké konsep mindfulness ri lalang <mark>budaya gotong royong</mark> iya le'ba' accocok ri lalanna, akkulleki ampare' komunitas iya massipa'rellé sibawa ammaiki.</p><p class="dsum">The proposal argues that mindfulness fits the local gotong royong habit, so a community would take it up.</p><p class="reason"><strong>Why this label:</strong> It argues why the idea would suit the place. It reports no measurement.</p><p class="dev"><a href="https://basaibusulsel.org/WikithonResponse:A_Tranquil_Oasis_in_the_Heart_of_the_City:_The_Secret_of_the_Mindful_Village" rel="noopener noreferrer" target="_blank">Source sentence in the published proposal</a></p></div></div>
+<div class="detail" id="s4"><div class="card"><h3 tabindex="-1">Claim 04: A set hour with phones off</h3><p class="dstatus"><span class="chip b-empty"><svg aria-hidden="true" class="ic" focusable="false" viewbox="0 0 12 12"><rect fill="none" height="7" rx=".7" stroke="currentColor" stroke-width="1.3" width="7" x="2.5" y="2.5"></rect></svg>Recommendation</span></p><p class="dsrc" lang="mak">Pamarenta daéra akkullei <mark>mengatur jam khusus</mark> ri onrongngé tau andallekang nitarima ammatei ponselna sibawa nikmati mémmé'é.</p><p class="dsum">The regional government could set a special hour when visitors switch their phones off and sit quietly.</p><p class="reason"><strong>Why this label:</strong> It recommends an action for government. It reports no result, because none has been measured.</p><p class="dev"><a href="https://basaibusulsel.org/WikithonResponse:A_Tranquil_Oasis_in_the_Heart_of_the_City:_The_Secret_of_the_Mindful_Village" rel="noopener noreferrer" target="_blank">Source sentence in the published proposal</a></p></div></div>
+<div class="detail" id="s5"><div class="card"><h3 tabindex="-1">Claim 05: Stickers as a shared language</h3><p class="dstatus"><span class="chip b-arg"><svg aria-hidden="true" class="ic" focusable="false" viewbox="0 0 12 12"><path d="M2.6 4.1h6.8M2.6 7.9h4.6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.3"></path></svg>Interpretation</span></p><p class="dsrc" lang="mak">Stiker warna-warni sibawa paseng-paseng céddé' mancaji <mark>basa univérsal</mark> iya ampakkutana atinna tungke' tau ammantang.</p><p class="dsum">Colourful stickers and small signs are described as a universal language that asks how each resident is feeling.</p><p class="reason"><strong>Why this label:</strong> It says what the stickers would do to how people talk to each other. No source or measurement is given.</p><p class="dev"><a href="https://basaibusulsel.org/WikithonResponse:A_Tranquil_Oasis_in_the_Heart_of_the_City:_The_Secret_of_the_Mindful_Village" rel="noopener noreferrer" target="_blank">Source sentence in the published proposal</a></p></div></div>
+<div class="detail" id="s6"><div class="card"><h3 tabindex="-1">Claim 06: Everyone is responsible</h3><p class="dstatus"><span class="chip b-arg"><svg aria-hidden="true" class="ic" focusable="false" viewbox="0 0 12 12"><path d="M2.6 4.1h6.8M2.6 7.9h4.6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.3"></path></svg>Interpretation</span></p><p class="dsrc" lang="mak">Saba' ri akkhérna, kasalamakkang mental iyanaritu <mark>tanggung jawab massama</mark>.</p><p class="dsum">The proposal closes by saying that mental health is a responsibility shared by everyone.</p><p class="reason"><strong>Why this label:</strong> It states a principle rather than a measured finding.</p><p class="dev"><a href="https://basaibusulsel.org/WikithonResponse:A_Tranquil_Oasis_in_the_Heart_of_the_City:_The_Secret_of_the_Mindful_Village" rel="noopener noreferrer" target="_blank">Source sentence in the published proposal</a></p></div></div>
+</div>
+</div>
+</div>
+</section>
+<section aria-labelledby="register-h" class="s3 screen" id="register">
+<span class="folio">04 / 04</span>
+<div class="grid">
+<div class="rail"><span class="num">04</span>register</div>
 <div>
 <h2 id="register-h">The register</h2>
 <p class="register-note"><strong>The register records responses: each entry names what it responds to and what it says.</strong> Two entries are shown. The first is a comment a reader published on the proposal page; it sits in the register because it is the only public response attached to this proposal, and it answers the proposal as a whole. The second was written for this demo to show what an entry against a single claim would look like. Neither is an institutional response, and neither verifies a claim.</p>
@@ -457,9 +501,9 @@
 <tr><td data-label="entry">Illustrative entry, written for this demo</td><td data-label="applies to">Claim 2</td><td data-label="what it records">The claim names a source, so an entry here would ask for a link to the report. Written for this demo; not published, and not a response from anyone.</td></tr>
 </tbody>
 </table>
-<p class="firm">A demonstration on one proposal: not a pilot, not a service, and not evidence that the approach works at scale.</p>
+<p class="firm">A demonstration on two proposals: not a pilot, not a service, and not evidence that the approach works at scale.</p>
 <footer><p class="fline">Claims were split and labelled by hand. No automated extraction runs on this page.</p>
-<p class="small">One proposal. Nine claims. One ledger. Nothing else is claimed here.</p>
+<p class="small">Two proposals. Fifteen claims. One ledger. Nothing else is claimed here.</p>
 <p class="small">Made by Septian Panjaya. The source is on <a href="https://github.com/dannytungadi5/ura-ura" rel="noopener noreferrer" target="_blank">GitHub</a>.</p>
 <p class="revision">Demo revision 18 December 2026. Archive counts checked 18 December 2026.</p></footer>
 </div>
@@ -650,7 +694,7 @@
   var claimLinks=[].slice.call(document.querySelectorAll('.tiles a'));
   function clearClaim(link){
     window.addEventListener('hashchange',function(){link.focus({preventScroll:true});},{once:true});
-    location.hash='claims';
+    location.hash=(link.closest('section')||{id:'claims'}).id||'claims';
   }
   /* a tile and its panel are one state: both open or both closed, on every path —
      first load, a hash typed in the address bar, Back/Forward, a restored page, Escape */
