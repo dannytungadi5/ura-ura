@@ -328,6 +328,17 @@
 
   .revision{font-size:.82rem;color:var(--ink-soft);margin:6px 0 0}
   .dsrc mark,.v mark{text-decoration-style:dotted;text-decoration-color:var(--vermilion)}
+  /* letterhead: the wordmark, then one line that says what this is */
+  .top{flex-direction:column;align-items:flex-start;gap:6px}
+  .tagline{margin:0;font-size:.98rem;line-height:1.45;color:var(--ink-soft);max-width:52ch}
+  .labels .hint{color:var(--label)}
+  .small a{display:inline-flex;align-items:center;min-height:44px;color:var(--green);text-underline-offset:3px}
+  /* the handle sits under the text so it never covers a figure */
+  @media (min-width:640px){
+    html.js .stage{padding-bottom:60px}
+    html.js .grip .knob{transform:translate(-50%,100%)}
+    html.js .attr{margin-top:10px}
+  }
   @media (max-width:359px){
     .tiles{grid-template-columns:minmax(0,1fr)}
     .tiles li{border-left:0}
@@ -337,7 +348,8 @@
 </head>
 <body>
 <div class="wrap">
-<header class="top"><h1 class="wordmark"><img alt="" height="30" src="mark.svg" width="63"/>Ura-ura</h1></header>
+<header class="top"><h1 class="wordmark"><img alt="" height="30" src="mark.svg" width="63"/>Ura-ura</h1>
+<p class="tagline">A source-tracing demo for BASAibu Wiki proposals.</p></header>
 <main>
 <section aria-label="One sentence, two versions" class="s1 screen">
 <span class="folio">01 / 03</span>
@@ -345,7 +357,7 @@
 <div class="rail"><span class="num">01</span>sentence</div>
 <div>
 <div class="herowrap">
-<div aria-hidden="true" class="labels"><span>Indonesian</span><span>Balinese</span></div>
+<div aria-hidden="true" class="labels"><span>Indonesian</span><span class="hint">Drag the line</span><span>Balinese</span></div>
 <div class="stage" id="stage">
 <div class="layers" id="layers">
 <div class="layer id" lang="id"><span class="tag">Indonesian version</span><p class="v"><span class="pre">…program Tabungan dan Edukasi Rokok (TEKO) berhasil meningkatkan pengetahuan peserta sebesar 23,12% serta memperbaiki sikap mereka terhadap perilaku merokok sebesar </span><mark>15,43%</mark>.</p></div>
@@ -425,7 +437,9 @@
 </table>
 <p class="firm">A demonstration on one proposal: not a pilot, not a service, and not evidence that the approach works at scale.</p>
 <footer><p class="fline">Claims were split and labelled by hand. No automated extraction runs on this page.</p>
-<p class="small">One proposal. Nine claims. One ledger. Nothing else is claimed here.</p><p class="revision">Demo revision 18 December 2026. Archive counts checked 18 December 2026.</p></footer>
+<p class="small">One proposal. Nine claims. One ledger. Nothing else is claimed here.</p>
+<p class="small">Made by Septian Panjaya. The source is on <a href="https://github.com/dannytungadi5/ura-ura" rel="noopener noreferrer" target="_blank">GitHub</a>.</p>
+<p class="revision">Demo revision 18 December 2026. Archive counts checked 18 December 2026.</p></footer>
 </div>
 </div>
 </section>
@@ -435,17 +449,17 @@
 <div>
 <h2 id="archive-h">The archive this is built for</h2>
 <dl class="archive-stats">
-<div><dt>Proposals</dt><dd>3,884</dd></div>
+<div><dt>WikithonResponse pages</dt><dd>3,884</dd></div>
 <div><dt>Wikithon cycle pages</dt><dd>8</dd></div>
-<div><dt>Languages published</dt><dd>3</dd></div>
+<div><dt>Instruction languages</dt><dd>3</dd></div>
 <div><dt>Policy brief topics</dt><dd>5</dd></div>
 </dl>
-<p class="archive-note">BASAibu Wiki Bali, checked 18 December 2026 (WITA). This demo uses one proposal.</p>
+<p class="archive-note">BASAibu Wiki Bali, checked 18 December 2026 (UTC+8). This demo uses one proposal.</p>
 <ul class="archive-sources">
-<li><a href="https://basaibubali.org/w/api.php?action=query&amp;list=allpages&amp;apnamespace=5552&amp;apfilterredir=nonredirects&amp;aplimit=500&amp;format=json" rel="noopener noreferrer" target="_blank">Proposal count</a><span>Non-redirect pages in WikithonResponse, all eight API pages.</span></li>
+<li><a href="https://basaibubali.org/w/api.php?action=query&amp;list=allpages&amp;apnamespace=5552&amp;apfilterredir=nonredirects&amp;aplimit=500&amp;format=json" rel="noopener noreferrer" target="_blank">WikithonResponse pages</a><span>Counted by paging the allpages API in namespace 5552 with aplimit=500, eight pages in all; the link opens the first page.</span></li>
 <li><a href="https://basaibubali.org/w/api.php?action=query&amp;list=categorymembers&amp;cmtitle=Category%3AWikithon&amp;cmlimit=500&amp;format=json" rel="noopener noreferrer" target="_blank">Cycle pages</a><span>Parent pages listed in the Wikithon category.</span></li>
-<li><a href="https://basaibubali.org/w/api.php?action=query&amp;list=allpages&amp;apnamespace=5550&amp;apfilterredir=nonredirects&amp;aplimit=500&amp;format=json" rel="noopener noreferrer" target="_blank">Languages</a><span>The programme publishes instructions in Balinese, Indonesian and English; three cycles carry all three.</span></li>
-<li><a href="https://basaibubali.org/Category:PolicyPaper" rel="noopener noreferrer" target="_blank">Policy brief topics</a><span>Six PDF entries, with one duplicate topic; the test page is excluded.</span></li>
+<li><a href="https://basaibubali.org/w/api.php?action=query&amp;list=allpages&amp;apnamespace=5550&amp;apfilterredir=nonredirects&amp;aplimit=500&amp;format=json" rel="noopener noreferrer" target="_blank">Instruction languages</a><span>The programme publishes instructions in Balinese, Indonesian and English; three cycles carry all three.</span></li>
+<li><a href="https://basaibubali.org/Category:PolicyPaper" rel="noopener noreferrer" target="_blank">Policy brief topics</a><span>Five distinct topics after excluding the test page and merging one duplicate topic; the category lists six PDF entries.</span></li>
 </ul>
 </div>
 </div>
@@ -486,6 +500,7 @@
   if (!a || !b) return;
 
   var narrow = window.matchMedia('(width < 640px)');
+  var x=50, dragging=null, words={id:null,ban:null};
   function align(){
     var pa=a.querySelector('.pre'), pb=b.querySelector('.pre');
     pa.style.minHeight=''; pb.style.minHeight='';
@@ -493,10 +508,72 @@
     var h=Math.max(pa.getBoundingClientRect().height,pb.getBoundingClientRect().height);
     pa.style.minHeight=h+'px';pb.style.minHeight=h+'px';
   }
-  align(); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(align);
-  window.addEventListener('resize',align);
+  buildWords();
+  align(); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){buildWords();set(x);});
+  window.addEventListener('resize',function(){buildWords();set(x);});
 
-  var x=50, dragging=null;
+  /* the edge stops at a word boundary on every line, so no word is cut in half */
+  function buildWords(){
+    var sr=stage.getBoundingClientRect(), out={};
+    [['id',a],['ban',b]].forEach(function(pair){
+      var key=pair[0], el=pair[1].querySelector('.v');
+      if(!el){out[key]=null;return;}
+      var gl=[], tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null,false), n, g=document.createRange();
+      while((n=tw.nextNode())){
+        var t=n.textContent;
+        for(var i=0;i<t.length;i++){
+          if(/\s/.test(t.charAt(i)))continue;
+          g.setStart(n,i);g.setEnd(n,i+1);
+          var r=g.getClientRects()[0];
+          if(!r||!r.width)continue;
+          gl.push({l:r.left-sr.left,r:r.right-sr.left,t:r.top-sr.top,b:r.bottom-sr.top});
+        }
+      }
+      if(!gl.length){out[key]=null;return;}
+      gl.sort(function(p,q){return (p.t+p.b)/2-(q.t+q.b)/2;});
+      var lines=[],cur=null;
+      gl.forEach(function(q){
+        var mid=(q.t+q.b)/2;
+        if(!cur||Math.abs(mid-cur.mid)>10){cur={mid:mid,top:q.t,bottom:q.b,words:[]};lines.push(cur);}
+        cur.top=Math.min(cur.top,q.t);cur.bottom=Math.max(cur.bottom,q.b);
+        cur.words.push(q);
+      });
+      lines.forEach(function(L){
+        L.words.sort(function(p,q){return p.l-q.l;});
+        var merged=[];
+        L.words.forEach(function(w){
+          var last=merged[merged.length-1];
+          if(last&&w.l-last.r<1.6){last.r=Math.max(last.r,w.r);}else{merged.push({l:w.l,r:w.r});}
+        });
+        L.words=merged;
+      });
+      out[key]=lines;
+    });
+    words=out;
+  }
+  function cutPath(key,px,w,h){
+    var lines=words[key];
+    if(!lines||!lines.length)return '';
+    var ys=[0],i,j;
+    for(i=1;i<lines.length;i++)ys.push((lines[i-1].bottom+lines[i].top)/2);
+    ys.push(h);
+    var side=key==='id', pts=[[side?0:w,0]];
+    for(i=0;i<lines.length;i++){
+      var c;
+      if(side){c=0;for(j=0;j<lines[i].words.length;j++){if(lines[i].words[j].r<=px)c=Math.max(c,lines[i].words[j].r);}}
+      else{c=w;for(j=0;j<lines[i].words.length;j++){if(lines[i].words[j].l>=px){c=lines[i].words[j].l;break;}}}
+      pts.push([c,ys[i]]);
+      pts.push([c,ys[i+1]]);
+    }
+    pts.push([side?0:w,h]);
+    return 'polygon('+pts.map(function(q){return q[0].toFixed(1)+'px '+q[1].toFixed(1)+'px';}).join(',')+')';
+  }
+  function applyCut(){
+    if(narrow.matches||!words.id||!words.ban){a.style.clipPath='';b.style.clipPath='';return;}
+    var w=stage.getBoundingClientRect().width, h=layers.getBoundingClientRect().height, px=w*x/100;
+    a.style.clipPath=cutPath('id',px,w,h);
+    b.style.clipPath=cutPath('ban',px,w,h);
+  }
   function set(v){
     x=Math.max(0,Math.min(100,v));
     var left=Math.round(x);
@@ -504,6 +581,7 @@
     grip.style.left=x+'%';
     grip.setAttribute('aria-valuenow',left);
     grip.setAttribute('aria-valuetext',left+'% Indonesian, '+(100-left)+'% Balinese');
+    applyCut();
   }
   set(50);
   function fromEvent(ev){var r=stage.getBoundingClientRect();set((ev.clientX-r.left)/r.width*100);}
