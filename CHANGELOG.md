@@ -5,6 +5,10 @@
 - The local-language count now reads 5, which is what its own note names: Balinese, Makassarese, Buginese, Banjarese and Sasak. The figure of 4 in 1.2.0 counted wikis, not languages.
 - A line under the Makassarese quote says that the published page strips diacritics and apostrophes when it renders that section, so the sentence as rendered there differs from the stored text this demo quotes. The quote itself is unchanged.
 - The reasons for Claim 01 and Claim 06 now match the labels the page gives them: a design statement labelled a recommendation, and an argued position labelled an interpretation.
+- The archive block no longer calls its 12,454 a count of proposals: they are pages in Category:WikithonResponse, and a proposal can have a page per language version, each counted. The stat tile says "Proposal pages, four wikis".
+- All four wikis' category pages are linked for both totals, and the Java wiki is named as not counted.
+- The "Wikithons since 2021" note now attributes the start to the endline study, which covers Bali and South Sulawesi only, and says the other two wikis are listed on basaibu.org without a start date.
+- The archive note now says the demo uses two proposals.
 
 ## 1.3.0 — 18 December 2026
 
