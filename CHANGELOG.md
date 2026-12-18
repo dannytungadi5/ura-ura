@@ -1,13 +1,18 @@
 # Changelog
 
+## 1.3.2 — 18 December 2026
+
+- The "Wikithons since 2021" note no longer says the other two wikis have no start date on basaibu.org. That site gives 2024 for the start of the Kalimantan collaboration and the West Nusa Tenggara replication project, which is not a wiki launch date or a first Wikithon, and the note says so.
+- The line under the Makassarese quote no longer claims the page strips diacritics and apostrophes, a cause this demo cannot show. It says the published page renders the section differently from the stored text quoted here.
+
 ## 1.3.1 — 18 December 2026
 
 - The local-language count now reads 5, which is what its own note names: Balinese, Makassarese, Buginese, Banjarese and Sasak. The figure of 4 in 1.2.0 counted wikis, not languages.
-- A line under the Makassarese quote says that the published page strips diacritics and apostrophes when it renders that section, so the sentence as rendered there differs from the stored text this demo quotes. The quote itself is unchanged.
+- A line under the Makassarese quote says that the published page renders that section differently from the stored text quoted here, so the sentence looks different there. It does not explain a cause. The quote itself is unchanged.
 - The reasons for Claim 01 and Claim 06 now match the labels the page gives them: a design statement labelled a recommendation, and an argued position labelled an interpretation.
 - The archive block no longer calls its 12,454 a count of proposals: they are pages in Category:WikithonResponse, and a proposal can have a page per language version, each counted. The stat tile says "Proposal pages, four wikis".
 - All four wikis' category pages are linked for both totals, and the Java wiki is named as not counted.
-- The "Wikithons since 2021" note now attributes the start to the endline study, which covers Bali and South Sulawesi only, and says the other two wikis are listed on basaibu.org without a start date.
+- The "Wikithons since 2021" note attributes the start to the endline study, which covers Bali and South Sulawesi only, and says basaibu.org gives 2024 as when the work in South and East Kalimantan and West Nusa Tenggara began, which is not a wiki launch date or a first Wikithon.
 - The archive note now says the demo uses two proposals.
 
 ## 1.3.0 — 18 December 2026
